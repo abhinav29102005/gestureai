@@ -12,9 +12,11 @@ PYTHON_EXE = sys.executable
 API_SCRIPT = os.path.join(BASE_DIR, "api.py")
 DASH_SCRIPT = os.path.join(BASE_DIR, "dashboard.py")
 TRAIN_SCRIPT = os.path.join(BASE_DIR, "main.py")
+PRECOMPUTE_SCRIPT = os.path.join(BASE_DIR, "precompute_results.py")
 
 # Align with main.py paths (relative to project root)
 CACHE_FILE = os.path.join(ROOT_DIR, "data/processed/data_cache.joblib")
+ML_CACHE_FILE = os.path.join(ROOT_DIR, "data/processed/ml_features_cache.joblib")
 OUTPUT_DIR = os.path.join(ROOT_DIR, "data/outputs")
 
 processes = []
@@ -36,10 +38,13 @@ def run_training(fresh=False):
     if fresh:
         print("🧹 Cleaning cache for a fresh production run...")
         if os.path.exists(CACHE_FILE): os.remove(CACHE_FILE)
+        if os.path.exists(ML_CACHE_FILE): os.remove(ML_CACHE_FILE)
         if os.path.exists(OUTPUT_DIR): shutil.rmtree(OUTPUT_DIR)
     
-    print("🧠 Starting Full-Scale Industrial Training Pipeline...")
+    print("🧠 Starting Full-Scale Machine Learning Pipeline...")
     subprocess.run([PYTHON_EXE, TRAIN_SCRIPT], check=True, cwd=ROOT_DIR)
+    print("⚡ Precomputing Inference Results...")
+    subprocess.run([PYTHON_EXE, PRECOMPUTE_SCRIPT], check=True, cwd=ROOT_DIR)
 
 def cleanup():
     print("\n🛑 Shutting down production environment...")
