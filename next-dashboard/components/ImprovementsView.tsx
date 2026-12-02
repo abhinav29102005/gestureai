@@ -96,8 +96,9 @@ export default function ImprovementsView() {
             <div
               style={{
                 background: mod.headerBg,
+                color: "#09090B",
                 padding: "0.85rem 1.15rem",
-                borderBottom: "3px solid #09090B",
+                borderBottom: "3px solid var(--nb-border-color)",
                 fontWeight: 900,
                 fontSize: "0.95rem",
                 textTransform: "uppercase",
@@ -112,9 +113,9 @@ export default function ImprovementsView() {
                   <div
                     key={item.title}
                     style={{
-                      background: "#FFFDF5",
-                      border: "2px solid #09090B",
-                      boxShadow: "3px 3px 0px #09090B",
+                      background: "var(--nb-paper)",
+                      border: "2px solid var(--nb-border-color)",
+                      boxShadow: "3px 3px 0px var(--nb-shadow-color)",
                       padding: "0.85rem 1rem",
                     }}
                   >
@@ -127,7 +128,7 @@ export default function ImprovementsView() {
                         {item.tag}
                       </span>
                     </div>
-                    <p style={{ margin: 0, fontSize: "0.82rem", lineHeight: 1.5, color: "#3F3F46", fontWeight: 500 }}>
+                    <p style={{ margin: 0, fontSize: "0.82rem", lineHeight: 1.5, color: "var(--nb-muted)", fontWeight: 500 }}>
                       {item.desc}
                     </p>
                   </div>

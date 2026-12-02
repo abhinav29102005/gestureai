@@ -75,21 +75,21 @@ export default function GlobalView({
         <div className="card">
           <div className="card-title">
             <span>Activity Window Count — Top 10</span>
-            <span className="badge" style={{ background: "#FFE600" }}>PREDICTED</span>
+            <span className="badge badge-accent" style={{ background: "#FFE600" }}>PREDICTED</span>
           </div>
           <ResponsiveContainer width="100%" height={300}>
             <BarChart data={top10} margin={{ top: 8, right: 16, bottom: 56, left: 0 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(9,9,11,0.12)" />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--nb-grid)" />
               <XAxis
                 dataKey="name"
-                tick={{ fill: "#09090B", fontSize: 11, fontWeight: 700 }}
+                tick={{ fill: "var(--nb-ink)", fontSize: 11, fontWeight: 700 }}
                 angle={-35}
                 textAnchor="end"
                 interval={0}
               />
-              <YAxis tick={{ fill: "#09090B", fontSize: 11, fontWeight: 700 }} />
+              <YAxis tick={{ fill: "var(--nb-ink)", fontSize: 11, fontWeight: 700 }} />
               <Tooltip content={<ChartTip />} />
-              <Bar dataKey="count" maxBarSize={48} stroke="#09090B" strokeWidth={2}>
+              <Bar dataKey="count" maxBarSize={48} stroke="var(--nb-border-color)" strokeWidth={2}>
                 {top10.map((a) => (
                   <Cell key={a.name} fill={getActivityColor(a.name)} />
                 ))}
@@ -101,19 +101,19 @@ export default function GlobalView({
         <div className="card">
           <div className="card-title">
             <span>Mean ML Confidence per Activity</span>
-            <span className="badge" style={{ background: "#22D3EE" }}>RADAR</span>
+            <span className="badge badge-accent" style={{ background: "#22D3EE" }}>RADAR</span>
           </div>
           <ResponsiveContainer width="100%" height={300}>
             <RadarChart data={radarData} outerRadius="70%">
-              <PolarGrid stroke="#09090B" strokeOpacity={0.25} />
-              <PolarAngleAxis dataKey="subject" tick={{ fill: "#09090B", fontSize: 10, fontWeight: 700 }} />
+              <PolarGrid stroke="var(--nb-ink)" strokeOpacity={0.25} />
+              <PolarAngleAxis dataKey="subject" tick={{ fill: "var(--nb-ink)", fontSize: 10, fontWeight: 700 }} />
               <Radar
                 dataKey="confidence"
-                stroke="#09090B"
+                stroke="var(--nb-ink)"
                 fill="#A3E635"
                 fillOpacity={0.55}
                 strokeWidth={2.5}
-                dot={{ fill: "#09090B", r: 3.5 }}
+                dot={{ fill: "var(--nb-ink)", r: 3.5 }}
               />
             </RadarChart>
           </ResponsiveContainer>
@@ -125,7 +125,7 @@ export default function GlobalView({
         <div className="card">
           <div className="card-title">
             <span>Global Activity Distribution</span>
-            <span className="badge" style={{ background: "#C084FC" }}>18 CLASSES</span>
+            <span className="badge badge-accent" style={{ background: "#C084FC" }}>18 CLASSES</span>
           </div>
           <ResponsiveContainer width="100%" height={300}>
             <PieChart>
@@ -137,7 +137,7 @@ export default function GlobalView({
                 outerRadius={104}
                 paddingAngle={2}
                 dataKey="value"
-                stroke="#09090B"
+                stroke="var(--nb-border-color)"
                 strokeWidth={2}
               >
                 {pieData.map((a) => (
@@ -147,12 +147,13 @@ export default function GlobalView({
               <Legend
                 iconType="square"
                 iconSize={10}
-                formatter={(v) => <span style={{ color: "#09090B", fontSize: 11, fontWeight: 700 }}>{v}</span>}
+                formatter={(v) => <span style={{ color: "var(--nb-ink)", fontSize: 11, fontWeight: 700 }}>{v}</span>}
               />
               <Tooltip
                 formatter={(v) => [`${v} windows`, "Count"]}
                 contentStyle={{
                   background: "#FFE600",
+                  color: "#09090B",
                   border: "2.5px solid #09090B",
                   boxShadow: "3px 3px 0px #09090B",
                   fontSize: 12,
@@ -183,8 +184,9 @@ export default function GlobalView({
                   textAlign: "center",
                   padding: "0.75rem",
                   background: s.bg,
-                  border: "2.5px solid #09090B",
-                  boxShadow: "3px 3px 0px #09090B",
+                  color: "#09090B",
+                  border: "2.5px solid var(--nb-border-color)",
+                  boxShadow: "3px 3px 0px var(--nb-shadow-color)",
                 }}
               >
                 <div className="mono" style={{ fontSize: "1.45rem", fontWeight: 900 }}>

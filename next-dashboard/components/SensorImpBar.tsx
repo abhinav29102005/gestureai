@@ -35,13 +35,13 @@ export default function SensorImpBar({
               <span className="mono" style={{ fontSize: "0.75rem", fontWeight: 800 }}>
                 {label}
               </span>
-              <div style={{ height: 18, background: "#F4F4F0", border: "2px solid #09090B", position: "relative" }}>
+              <div style={{ height: 18, background: "var(--nb-surface-muted)", border: "2px solid var(--nb-border-color)", position: "relative" }}>
                 <div
                   style={{
                     width: `${w}%`,
                     height: "100%",
                     background: BAR_COLORS[idx],
-                    borderRight: "2px solid #09090B",
+                    borderRight: "2px solid var(--nb-border-color)",
                     transition: "width 0.3s ease",
                   }}
                 />

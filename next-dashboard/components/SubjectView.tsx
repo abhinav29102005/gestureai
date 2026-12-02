@@ -85,11 +85,11 @@ export default function SubjectView({ data }: { data: SubjectData }) {
 
       {/* Row 2 — Live Client-Side Sensor Stream Simulator (Backend-Free!) */}
       {liveSamples.length > 0 && currentSample && (
-        <div className="card" style={{ background: "#FFFFFF" }}>
+        <div className="card">
           <div className="card-title" style={{ flexWrap: "wrap" }}>
             <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
               <span>LIVE 8-AXIS SENSOR STREAM SIMULATOR</span>
-              <span className="badge" style={{ background: "#A3E635" }}>
+              <span className="badge badge-accent" style={{ background: "#A3E635" }}>
                 CLIENT-SIDE JSON PLAYBACK
               </span>
             </div>
@@ -128,19 +128,20 @@ export default function SubjectView({ data }: { data: SubjectData }) {
             <div>
               <ResponsiveContainer width="100%" height={260}>
                 <LineChart data={waveData} margin={{ top: 8, right: 16, bottom: 8, left: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(9,9,11,0.12)" />
-                  <XAxis dataKey="t" tick={{ fill: "#09090B", fontSize: 10, fontWeight: 700 }} />
-                  <YAxis tick={{ fill: "#09090B", fontSize: 10, fontWeight: 700 }} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="var(--nb-grid)" />
+                  <XAxis dataKey="t" tick={{ fill: "var(--nb-ink)", fontSize: 10, fontWeight: 700 }} />
+                  <YAxis tick={{ fill: "var(--nb-ink)", fontSize: 10, fontWeight: 700 }} />
                   <Tooltip
                     contentStyle={{
                       background: "#FFE600",
+                      color: "#09090B",
                       border: "2.5px solid #09090B",
                       fontSize: 11,
                       fontWeight: 700,
                     }}
                   />
                   <Legend wrapperStyle={{ fontSize: 11, fontWeight: 700 }} />
-                  <Line type="monotone" dataKey="AccRes" stroke={WAVE_COLORS[3]} strokeWidth={2.8} dot={false} />
+                  <Line type="monotone" dataKey="AccRes" stroke="var(--nb-ink)" strokeWidth={2.8} dot={false} />
                   <Line type="monotone" dataKey="GyroRes" stroke={WAVE_COLORS[7]} strokeWidth={2.5} dot={false} />
                   <Line type="monotone" dataKey="AccX" stroke={WAVE_COLORS[0]} strokeWidth={1.5} dot={false} />
                   <Line type="monotone" dataKey="AccY" stroke={WAVE_COLORS[1]} strokeWidth={1.5} dot={false} />
@@ -156,16 +157,16 @@ export default function SubjectView({ data }: { data: SubjectData }) {
                 alignItems: "center",
                 justifyContent: "center",
                 gap: "0.85rem",
-                background: "#FFFDF5",
-                border: "2.5px solid #09090B",
+                background: "var(--nb-paper)",
+                border: "2.5px solid var(--nb-border-color)",
                 padding: "1rem",
               }}
             >
               <ConfidenceGauge value={currentSample.confidence} size={136} />
               <ActivityBadge activity={currentSample.activity} confidence={currentSample.confidence} size="lg" />
-              <div className="mono" style={{ fontSize: "0.7rem", fontWeight: 700, color: "#52525B", textAlign: "center" }}>
+              <div className="mono" style={{ fontSize: "0.7rem", fontWeight: 700, color: "var(--nb-muted)", textAlign: "center" }}>
                 TOP SENSOR:{" "}
-                <strong style={{ color: "#09090B" }}>
+                <strong style={{ color: "var(--nb-ink)" }}>
                   {SENSOR_LABELS[
                     currentSample.local_imp.indexOf(Math.max(...currentSample.local_imp))
                   ] ?? "Acc Res"}
@@ -181,20 +182,21 @@ export default function SubjectView({ data }: { data: SubjectData }) {
         <div className="card">
           <div className="card-title">
             <span>Session Confidence Timeline</span>
-            <span className="badge" style={{ background: "#22D3EE" }}>200-SAMPLE TIMELINE</span>
+            <span className="badge badge-accent" style={{ background: "#22D3EE" }}>200-SAMPLE TIMELINE</span>
           </div>
           <ResponsiveContainer width="100%" height={260}>
             <AreaChart data={confLine} margin={{ top: 8, right: 16, bottom: 20, left: 0 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(9,9,11,0.12)" />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--nb-grid)" />
               <XAxis
                 dataKey="i"
-                tick={{ fill: "#09090B", fontSize: 11, fontWeight: 700 }}
-                label={{ value: "Window Index", position: "insideBottom", offset: -10, fill: "#09090B", fontSize: 11, fontWeight: 700 }}
+                tick={{ fill: "var(--nb-ink)", fontSize: 11, fontWeight: 700 }}
+                label={{ value: "Window Index", position: "insideBottom", offset: -10, fill: "var(--nb-ink)", fontSize: 11, fontWeight: 700 }}
               />
-              <YAxis tick={{ fill: "#09090B", fontSize: 11, fontWeight: 700 }} domain={[0, 100]} unit="%" />
+              <YAxis tick={{ fill: "var(--nb-ink)", fontSize: 11, fontWeight: 700 }} domain={[0, 100]} unit="%" />
               <Tooltip
                 contentStyle={{
                   background: "#FFE600",
+                  color: "#09090B",
                   border: "2.5px solid #09090B",
                   boxShadow: "3px 3px 0px #09090B",
                   fontSize: 12,
@@ -205,7 +207,7 @@ export default function SubjectView({ data }: { data: SubjectData }) {
               <Area
                 type="monotone"
                 dataKey="v"
-                stroke="#09090B"
+                stroke="var(--nb-ink)"
                 strokeWidth={2.5}
                 fill="#22D3EE"
                 fillOpacity={0.45}
@@ -221,7 +223,7 @@ export default function SubjectView({ data }: { data: SubjectData }) {
         >
           <div className="card-title" style={{ width: "100%" }}>
             <span>Latest Window</span>
-            <span className="badge" style={{ background: "#FFE600" }}>WATCH</span>
+            <span className="badge badge-accent" style={{ background: "#FFE600" }}>WATCH</span>
           </div>
           {lastFrame && (
             <>
@@ -251,13 +253,13 @@ export default function SubjectView({ data }: { data: SubjectData }) {
                       {act.count} wins ({pct.toFixed(1)}%) · {(act.avgConf * 100).toFixed(1)}% conf
                     </span>
                   </div>
-                  <div style={{ height: 12, background: "#F4F4F0", border: "2px solid #09090B" }}>
+                  <div style={{ height: 12, background: "var(--nb-surface-muted)", border: "2px solid var(--nb-border-color)" }}>
                     <div
                       style={{
                         width: `${Math.max(2, pct)}%`,
                         height: "100%",
                         background: color,
-                        borderRight: "2px solid #09090B",
+                        borderRight: "2px solid var(--nb-border-color)",
                       }}
                     />
                   </div>

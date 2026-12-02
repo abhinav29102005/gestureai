@@ -85,6 +85,7 @@ export default function BenchmarksView() {
         className="card"
         style={{
           background: "#FFE600",
+          color: "#09090B",
           display: "flex",
           flexWrap: "wrap",
           alignItems: "center",
@@ -101,9 +102,9 @@ export default function BenchmarksView() {
           </div>
         </div>
         <div style={{ display: "flex", gap: "0.6rem", flexWrap: "wrap" }}>
-          <span className="badge" style={{ background: "#A3E635" }}>SENSITIVITY: 73.28%</span>
-          <span className="badge" style={{ background: "#22D3EE" }}>PRECISION: 74.60%</span>
-          <span className="badge" style={{ background: "#FFFFFF" }}>159 FEATURES</span>
+          <span className="badge badge-accent" style={{ background: "#A3E635" }}>SENSITIVITY: 73.28%</span>
+          <span className="badge badge-accent" style={{ background: "#22D3EE" }}>PRECISION: 74.60%</span>
+          <span className="badge badge-accent" style={{ background: "#FFFFFF" }}>159 FEATURES</span>
         </div>
       </div>
 
@@ -111,22 +112,23 @@ export default function BenchmarksView() {
       <div className="card">
         <div className="card-title">
           <span>Classification Benchmark Across 9 ML Algorithms</span>
-          <span className="badge" style={{ background: "#A3E635" }}>18-CLASS WISDM</span>
+          <span className="badge badge-accent" style={{ background: "#A3E635" }}>18-CLASS WISDM</span>
         </div>
         <ResponsiveContainer width="100%" height={310}>
           <BarChart data={mlRows} margin={{ top: 10, right: 16, bottom: 56, left: 0 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="rgba(9,9,11,0.12)" />
+            <CartesianGrid strokeDasharray="3 3" stroke="var(--nb-grid)" />
             <XAxis
               dataKey="name"
-              tick={{ fill: "#09090B", fontSize: 11, fontWeight: 700 }}
+              tick={{ fill: "var(--nb-ink)", fontSize: 11, fontWeight: 700 }}
               angle={-25}
               textAnchor="end"
               interval={0}
             />
-            <YAxis tick={{ fill: "#09090B", fontSize: 11, fontWeight: 700 }} domain={[0, 100]} unit="%" />
+            <YAxis tick={{ fill: "var(--nb-ink)", fontSize: 11, fontWeight: 700 }} domain={[0, 100]} unit="%" />
             <Tooltip
               contentStyle={{
                 background: "#FFE600",
+                color: "#09090B",
                 border: "2.5px solid #09090B",
                 boxShadow: "3px 3px 0px #09090B",
                 fontSize: 12,
@@ -134,9 +136,9 @@ export default function BenchmarksView() {
               }}
             />
             <Legend wrapperStyle={{ fontSize: 12, fontWeight: 800 }} />
-            <Bar dataKey="AccuracyPct" name="Accuracy (%)" fill="#22D3EE" stroke="#09090B" strokeWidth={2} />
-            <Bar dataKey="SensitivityPct" name="Sensitivity (%)" fill="#A3E635" stroke="#09090B" strokeWidth={2} />
-            <Bar dataKey="SpecificityPct" name="Specificity (%)" fill="#C084FC" stroke="#09090B" strokeWidth={2} />
+            <Bar dataKey="AccuracyPct" name="Accuracy (%)" fill="#22D3EE" stroke="var(--nb-border-color)" strokeWidth={2} />
+            <Bar dataKey="SensitivityPct" name="Sensitivity (%)" fill="#A3E635" stroke="var(--nb-border-color)" strokeWidth={2} />
+            <Bar dataKey="SpecificityPct" name="Specificity (%)" fill="#C084FC" stroke="var(--nb-border-color)" strokeWidth={2} />
           </BarChart>
         </ResponsiveContainer>
 
@@ -155,7 +157,7 @@ export default function BenchmarksView() {
             </thead>
             <tbody>
               {mlRows.map((row, idx) => (
-                <tr key={row.id} style={idx === 0 ? { background: "#ECFCCB" } : undefined}>
+                <tr key={row.id} style={idx === 0 ? { background: "rgba(163, 230, 53, 0.2)" } : undefined}>
                   <td style={{ fontWeight: 800 }}>{row.name}</td>
                   <td className="mono">{row.AccuracyPct.toFixed(2)}%</td>
                   <td className="mono">{row.SensitivityPct.toFixed(2)}%</td>
@@ -175,7 +177,7 @@ export default function BenchmarksView() {
         <div className="card">
           <div className="card-title">
             <span>Kinematic Regression &amp; Regularization</span>
-            <span className="badge" style={{ background: "#22D3EE" }}>L1 / L2</span>
+            <span className="badge badge-accent" style={{ background: "#22D3EE" }}>L1 / L2</span>
           </div>
           {regMetrics && (
             <div className="nb-table-wrap">
@@ -208,7 +210,7 @@ export default function BenchmarksView() {
         <div className="card" style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
           <div className="card-title">
             <span>Unsupervised Clustering &amp; PCA</span>
-            <span className="badge" style={{ background: "#C084FC" }}>WARD + DBSCAN</span>
+            <span className="badge badge-accent" style={{ background: "#C084FC" }}>WARD + DBSCAN</span>
           </div>
           {clustMetrics && (
             <div className="grid-2">
@@ -223,8 +225,8 @@ export default function BenchmarksView() {
                   style={{
                     background: c.bg,
                     color: c.dark ? "#FFFFFF" : "#09090B",
-                    border: "2.5px solid #09090B",
-                    boxShadow: "3px 3px 0px #09090B",
+                    border: "2.5px solid var(--nb-border-color)",
+                    boxShadow: "3px 3px 0px var(--nb-shadow-color)",
                     padding: "0.9rem",
                   }}
                 >
@@ -234,7 +236,7 @@ export default function BenchmarksView() {
               ))}
             </div>
           )}
-          <div className="insight" style={{ background: "#FFFDF5" }}>
+          <div className="insight" style={{ background: "var(--nb-paper)", color: "var(--nb-ink)" }}>
             <strong>PCA Explained Variance: </strong>
             {clustMetrics
               ? `PC1 = ${(clustMetrics.PCA_Explained_Variance_Ratio[0] * 100).toFixed(2)}%, PC2 = ${(clustMetrics.PCA_Explained_Variance_Ratio[1] * 100).toFixed(2)}%`
@@ -247,7 +249,7 @@ export default function BenchmarksView() {
       <div className="card">
         <div className="card-title">
           <span>Apriori Association Rules (Sequential Activity Transitions)</span>
-          <span className="badge" style={{ background: "#FFE600" }}>{rules.length} RULES MINED</span>
+          <span className="badge badge-accent" style={{ background: "#FFE600" }}>{rules.length} RULES MINED</span>
         </div>
         <div className="nb-table-wrap" style={{ maxHeight: 320 }}>
           <table className="nb-table">

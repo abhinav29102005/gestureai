@@ -16,8 +16,8 @@ export default function ConfidenceGauge({ value, size = 160 }: { value: number; 
           cx={cx}
           cy={cy}
           r={r}
-          fill="#FFFDF5"
-          stroke="#09090B"
+          fill="var(--nb-paper)"
+          stroke="var(--nb-border-color)"
           strokeWidth={14}
         />
         <circle
@@ -42,10 +42,10 @@ export default function ConfidenceGauge({ value, size = 160 }: { value: number; 
           alignItems: "center",
         }}
       >
-        <span className="mono" style={{ fontSize: size * 0.2, fontWeight: 900, lineHeight: 1 }}>
+        <span className="mono" style={{ fontSize: size * 0.2, fontWeight: 900, lineHeight: 1, color: "var(--nb-ink)" }}>
           {pct.toFixed(1)}%
         </span>
-        <span className="mono" style={{ fontSize: "0.62rem", fontWeight: 800, color: "#52525B", marginTop: 4 }}>
+        <span className="mono" style={{ fontSize: "0.62rem", fontWeight: 800, color: "var(--nb-muted)", marginTop: 4 }}>
           CONFIDENCE
         </span>
       </div>

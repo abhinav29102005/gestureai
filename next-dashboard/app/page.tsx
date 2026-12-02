@@ -139,7 +139,7 @@ export default function Home() {
               ].map((p) => (
                 <div
                   key={p.label}
-                  className="badge"
+                  className="badge badge-accent"
                   style={{ background: p.bg, padding: "0.45rem 0.8rem", fontSize: "0.75rem" }}
                 >
                   <span>{p.label}:</span>

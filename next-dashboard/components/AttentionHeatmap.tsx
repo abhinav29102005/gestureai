@@ -58,7 +58,7 @@ export default function AttentionHeatmap({
           fontSize: "0.68rem",
           fontWeight: 700,
           marginTop: "0.4rem",
-          color: "#52525B",
+          color: "var(--nb-muted)",
         }}
       >
         <span>t = 0ms</span>

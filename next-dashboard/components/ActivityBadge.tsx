@@ -18,14 +18,15 @@ export default function ActivityBadge({ activity, confidence, size = "md" }: Act
       style={{
         padding: pad,
         fontSize,
-        background: "#FFFFFF",
+        background: "var(--nb-card)",
+        color: "var(--nb-ink)",
         borderLeft: `8px solid ${color}`,
       }}
     >
       <span className="badge-dot" style={{ background: color }} />
       <span>{activity}</span>
       {confidence !== undefined && (
-        <span className="mono" style={{ marginLeft: 4, fontWeight: 800, color: "#09090B" }}>
+        <span className="mono" style={{ marginLeft: 4, fontWeight: 800, color: "var(--nb-ink)" }}>
           {(confidence * 100).toFixed(1)}%
         </span>
       )}

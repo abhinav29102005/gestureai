@@ -1,5 +1,6 @@
 "use client";
 import { Search, Download, WifiOff } from "lucide-react";
+import ThemeToggle from "./ThemeToggle";
 
 interface TopBarProps {
   typedTitle: string;
@@ -35,13 +36,15 @@ export default function TopBar({
           <kbd className="search-kbd">/</kbd>
         </div>
 
+        <ThemeToggle />
+
         <span
-          className="badge"
+          className="badge badge-accent"
           style={{ background: "#A3E635", padding: "0.42rem 0.75rem", fontSize: "0.72rem" }}
           title="All data served statically from JSON — no backend server required"
         >
           <WifiOff size={14} strokeWidth={2.5} />
-          ZERO-BACKEND STATIC
+          ZERO-BACKEND
         </span>
 
         <button className="nb-btn" onClick={onExportCSV}>

@@ -54,10 +54,10 @@ export default function Sidebar({
         </div>
 
         <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem", marginTop: "0.85rem" }}>
-          <span className="badge" style={{ background: "#A3E635", fontSize: "0.62rem" }}>
+          <span className="badge badge-accent" style={{ background: "#A3E635", fontSize: "0.62rem" }}>
             73.0% ENSEMBLE
           </span>
-          <span className="badge" style={{ background: "#22D3EE", fontSize: "0.62rem" }}>
+          <span className="badge badge-accent" style={{ background: "#22D3EE", fontSize: "0.62rem" }}>
             STATIC JSON
           </span>
         </div>
@@ -96,9 +96,9 @@ export default function Sidebar({
       <div className="sidebar-footer">
         <div
           style={{
-            background: "#FFFFFF",
-            border: "2.5px solid #09090B",
-            boxShadow: "3px 3px 0px #09090B",
+            background: "var(--nb-card)",
+            border: "2.5px solid var(--nb-border-color)",
+            boxShadow: "3px 3px 0px var(--nb-shadow-color)",
             padding: "0.75rem",
           }}
         >
@@ -108,7 +108,7 @@ export default function Sidebar({
               BACKEND-FREE MODE
             </span>
           </div>
-          <div style={{ fontSize: "0.72rem", fontWeight: 600, color: "#52525B", lineHeight: 1.35 }}>
+          <div style={{ fontSize: "0.72rem", fontWeight: 600, color: "var(--nb-muted)", lineHeight: 1.35 }}>
             100% static JSON telemetry. Runs directly on Cloudflare Pages edge CDN.
           </div>
         </div>
@@ -124,7 +124,7 @@ export default function Sidebar({
           }}
         >
           <span className="mono">WISDM v2.0</span>
-          <span className="badge" style={{ background: "#FFE600", fontSize: "0.62rem" }}>
+          <span className="badge badge-accent" style={{ background: "#FFE600", fontSize: "0.62rem" }}>
             51 SUBJ
           </span>
         </div>
