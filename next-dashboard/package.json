@@ -7,9 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "pages:build": "bash scripts/build-pages.sh",
-    "pages:deploy": "npm run pages:build && npx wrangler pages deploy .open-next/assets",
-    "pages:preview": "npm run pages:build && npx wrangler pages dev .open-next/assets"
+    "pages:build": "npm run build",
+    "pages:deploy": "npm run build && CLOUDFLARE_ACCOUNT_ID=7070be82c3d9bfcd7962678850e9f7e3 npx wrangler pages deploy out --project-name=ai-grp-est-2",
+    "pages:preview": "npm run build && npx wrangler pages dev out"
   },
   "dependencies": {
     "@opennextjs/cloudflare": "^1.19.4",

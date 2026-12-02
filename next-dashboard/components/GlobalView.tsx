@@ -1,125 +1,250 @@
 "use client";
 import { GlobalStats, getActivityColor, formatNumber } from "@/lib/types";
-import { motion } from "framer-motion";
 import {
-  BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell,
-  RadarChart, PolarGrid, PolarAngleAxis, Radar,
-  PieChart, Pie, Legend,
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  Tooltip,
+  ResponsiveContainer,
+  Cell,
+  RadarChart,
+  PolarGrid,
+  PolarAngleAxis,
+  Radar,
+  PieChart,
+  Pie,
+  Legend,
+  CartesianGrid,
 } from "recharts";
 import SensorImpBar from "./SensorImpBar";
+import ActivityBadge from "./ActivityBadge";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const ChartTip = ({ active, payload, label }: any) => {
   if (!active || !payload?.length) return null;
   return (
-    <div className="card" style={{ padding: "0.6rem 0.9rem", minWidth: 120, border: "1px solid #2a3f5f" }}>
-      <div style={{ fontWeight: 700, marginBottom: 3, color: "#e2e8f0", fontSize: 12 }}>{label}</div>
-      <div style={{ color: "#00f2fe", fontSize: 11 }}>{payload[0].value} windows</div>
+    <div
+      style={{
+        background: "#FFE600",
+        border: "2.5px solid #09090B",
+        boxShadow: "3px 3px 0px #09090B",
+        padding: "0.55rem 0.8rem",
+      }}
+    >
+      <div style={{ fontWeight: 800, fontSize: 12, color: "#09090B" }}>{label}</div>
+      <div className="mono" style={{ fontWeight: 800, fontSize: 12, color: "#09090B" }}>
+        {payload[0].value.toLocaleString()} windows
+      </div>
     </div>
   );
 };
 
-export default function GlobalView({ stats }: { stats: GlobalStats }) {
+export default function GlobalView({
+  stats,
+  searchQuery,
+  onSelectSubject,
+}: {
+  stats: GlobalStats;
+  searchQuery: string;
+  onSelectSubject: (id: string) => void;
+}) {
   const top10 = [...stats.activityBreakdown].sort((a, b) => b.count - a.count).slice(0, 10);
-  const radarData = stats.activityBreakdown.map(a => ({ subject: a.name, confidence: parseFloat((a.avgConf * 100).toFixed(1)) }));
-  const pieData   = stats.activityBreakdown.map(a => ({ name: a.name, value: a.count }));
-  const avgConf   = stats.activityBreakdown.reduce((s, a) => s + a.avgConf, 0) / stats.activityBreakdown.length;
+  const radarData = stats.activityBreakdown.map((a) => ({
+    subject: a.name.length > 11 ? a.name.slice(0, 10) + "…" : a.name,
+    confidence: parseFloat((a.avgConf * 100).toFixed(1)),
+  }));
+  const pieData = stats.activityBreakdown.map((a) => ({ name: a.name, value: a.count }));
+  const avgConf =
+    stats.activityBreakdown.length > 0
+      ? stats.activityBreakdown.reduce((s, a) => s + a.avgConf, 0) / stats.activityBreakdown.length
+      : 0;
+
+  const q = searchQuery.trim().toLowerCase();
+  const filteredSubjects = (stats.subjectSummaries ?? []).filter(
+    (s) =>
+      !q ||
+      s.id.toLowerCase().includes(q) ||
+      s.topActivity.toLowerCase().includes(q)
+  );
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
-
       {/* Row 1 */}
       <div className="grid-2">
-        <motion.div className="card" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }}>
-          <div className="card-title">Activity Window Count — Top 10</div>
+        <div className="card">
+          <div className="card-title">
+            <span>Activity Window Count — Top 10</span>
+            <span className="badge" style={{ background: "#FFE600" }}>PREDICTED</span>
+          </div>
           <ResponsiveContainer width="100%" height={300}>
-            <BarChart data={top10} margin={{ top: 4, right: 16, bottom: 52, left: 0 }}>
-              <XAxis dataKey="name" tick={{ fill: "#64748b", fontSize: 11 }} angle={-40} textAnchor="end" interval={0} />
-              <YAxis tick={{ fill: "#475569", fontSize: 11 }} />
+            <BarChart data={top10} margin={{ top: 8, right: 16, bottom: 56, left: 0 }}>
+              <CartesianGrid strokeDasharray="3 3" stroke="rgba(9,9,11,0.12)" />
+              <XAxis
+                dataKey="name"
+                tick={{ fill: "#09090B", fontSize: 11, fontWeight: 700 }}
+                angle={-35}
+                textAnchor="end"
+                interval={0}
+              />
+              <YAxis tick={{ fill: "#09090B", fontSize: 11, fontWeight: 700 }} />
               <Tooltip content={<ChartTip />} />
-              <Bar dataKey="count" radius={[5, 5, 0, 0]} maxBarSize={50}>
-                {top10.map(a => <Cell key={a.name} fill={getActivityColor(a.name)} />)}
+              <Bar dataKey="count" maxBarSize={48} stroke="#09090B" strokeWidth={2}>
+                {top10.map((a) => (
+                  <Cell key={a.name} fill={getActivityColor(a.name)} />
+                ))}
               </Bar>
             </BarChart>
           </ResponsiveContainer>
-        </motion.div>
+        </div>
 
-        <motion.div className="card" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
-          <div className="card-title">Average Confidence per Activity — Radar</div>
+        <div className="card">
+          <div className="card-title">
+            <span>Mean ML Confidence per Activity</span>
+            <span className="badge" style={{ background: "#22D3EE" }}>RADAR</span>
+          </div>
           <ResponsiveContainer width="100%" height={300}>
-            <RadarChart data={radarData} outerRadius="72%">
-              <PolarGrid stroke="#1e2d45" />
-              <PolarAngleAxis dataKey="subject" tick={{ fill: "#475569", fontSize: 10 }} />
-              <Radar dataKey="confidence" stroke="#00f2fe" fill="#00f2fe" fillOpacity={0.1} strokeWidth={2}
-                dot={{ fill: "#00f2fe", r: 3 }} />
+            <RadarChart data={radarData} outerRadius="70%">
+              <PolarGrid stroke="#09090B" strokeOpacity={0.25} />
+              <PolarAngleAxis dataKey="subject" tick={{ fill: "#09090B", fontSize: 10, fontWeight: 700 }} />
+              <Radar
+                dataKey="confidence"
+                stroke="#09090B"
+                fill="#A3E635"
+                fillOpacity={0.55}
+                strokeWidth={2.5}
+                dot={{ fill: "#09090B", r: 3.5 }}
+              />
             </RadarChart>
           </ResponsiveContainer>
-        </motion.div>
+        </div>
       </div>
 
       {/* Row 2 */}
       <div className="grid-2">
-        <motion.div className="card" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}>
-          <div className="card-title">Global Activity Distribution</div>
+        <div className="card">
+          <div className="card-title">
+            <span>Global Activity Distribution</span>
+            <span className="badge" style={{ background: "#C084FC" }}>18 CLASSES</span>
+          </div>
           <ResponsiveContainer width="100%" height={300}>
             <PieChart>
-              <Pie data={pieData} cx="50%" cy="48%" innerRadius={70} outerRadius={110}
-                paddingAngle={2} dataKey="value" stroke="none">
-                {pieData.map(a => <Cell key={a.name} fill={getActivityColor(a.name)} />)}
+              <Pie
+                data={pieData}
+                cx="50%"
+                cy="48%"
+                innerRadius={62}
+                outerRadius={104}
+                paddingAngle={2}
+                dataKey="value"
+                stroke="#09090B"
+                strokeWidth={2}
+              >
+                {pieData.map((a) => (
+                  <Cell key={a.name} fill={getActivityColor(a.name)} />
+                ))}
               </Pie>
-              <Legend iconType="circle" iconSize={8}
-                formatter={v => <span style={{ color: "#94a3b8", fontSize: 11 }}>{v}</span>} />
-              <Tooltip formatter={v => [v, "windows"]}
-                contentStyle={{ background: "#111827", border: "1px solid #1e2d45", borderRadius: 10, fontSize: 11 }} />
+              <Legend
+                iconType="square"
+                iconSize={10}
+                formatter={(v) => <span style={{ color: "#09090B", fontSize: 11, fontWeight: 700 }}>{v}</span>}
+              />
+              <Tooltip
+                formatter={(v) => [`${v} windows`, "Count"]}
+                contentStyle={{
+                  background: "#FFE600",
+                  border: "2.5px solid #09090B",
+                  boxShadow: "3px 3px 0px #09090B",
+                  fontSize: 12,
+                  fontWeight: 700,
+                }}
+              />
             </PieChart>
           </ResponsiveContainer>
-        </motion.div>
+        </div>
 
-        <motion.div className="card" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
-          style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
-          <SensorImpBar values={stats.avgSensorImp} title="Global Sensor Importance (Avg XAI)" />
+        <div className="card" style={{ display: "flex", flexDirection: "column", gap: "1.1rem" }}>
+          <SensorImpBar values={stats.avgSensorImp} title="Global Sensor Importance (Gini MDI)" />
           <div className="insight">
-            <strong style={{ color: "#00f2fe" }}>Key Insight: </strong>
-            Accelerometer Resultant (Acc Res) is the #1 predictor at{" "}
-            <strong style={{ color: "#e2e8f0" }}>{(stats.avgSensorImp[3] * 100).toFixed(1)}%</strong>.
-            Gyro Z dominates rotational gestures like dribbling & kicking.
+            <strong>PHYSICS &amp; XAI INSIGHT: </strong>
+            Accelerometer Resultant (Acc Res) contributes{" "}
+            <strong className="mono">{((stats.avgSensorImp[3] ?? 0) * 100).toFixed(1)}%</strong> of total
+            ensemble split importance, confirming rotation-invariant intensity is the primary driver in HAR.
           </div>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "0.625rem" }}>
+          <div className="grid-3">
             {[
-              { label: "Subjects",   v: stats.totalSubjects,            c: "#00f2fe" },
-              { label: "Windows",    v: formatNumber(stats.totalFrames), c: "#4f8ef7" },
-              { label: "Avg Conf",   v: `${(avgConf * 100).toFixed(1)}%`, c: "#34d399" },
-            ].map(s => (
-              <div key={s.label} style={{ textAlign: "center", padding: "0.75rem", borderRadius: "0.75rem", background: "#0d1421", border: "1px solid #1e2d45" }}>
-                <div style={{ fontSize: "1.5rem", fontWeight: 900, color: s.c }}>{s.v}</div>
-                <div style={{ fontSize: "0.65rem", color: "#475569", marginTop: 3, textTransform: "uppercase", letterSpacing: "0.08em" }}>{s.label}</div>
+              { label: "Subjects", v: stats.totalSubjects, bg: "#FFE600" },
+              { label: "Windows", v: formatNumber(stats.totalFrames), bg: "#A3E635" },
+              { label: "Mean Conf", v: `${(avgConf * 100).toFixed(1)}%`, bg: "#22D3EE" },
+            ].map((s) => (
+              <div
+                key={s.label}
+                style={{
+                  textAlign: "center",
+                  padding: "0.75rem",
+                  background: s.bg,
+                  border: "2.5px solid #09090B",
+                  boxShadow: "3px 3px 0px #09090B",
+                }}
+              >
+                <div className="mono" style={{ fontSize: "1.45rem", fontWeight: 900 }}>
+                  {s.v}
+                </div>
+                <div style={{ fontSize: "0.68rem", fontWeight: 800, textTransform: "uppercase", marginTop: 2 }}>
+                  {s.label}
+                </div>
               </div>
             ))}
           </div>
-        </motion.div>
+        </div>
       </div>
 
-      {/* Row 3 — Leaderboard */}
-      <motion.div className="card" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }}>
-        <div className="card-title">Subject Leaderboard — Avg Confidence</div>
-        <div className="leaderboard">
-          {[...stats.subjectSummaries].sort((a, b) => b.avgConf - a.avgConf).map((s, i) => (
-            <div key={s.id} className="lb-card">
-              <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 4 }}>
-                <span style={{ fontSize: "0.65rem", color: "#475569" }}>#{i + 1}</span>
-                <span style={{ fontSize: "0.7rem", fontWeight: 700, color: "#e2e8f0" }}>{s.id}</span>
-              </div>
-              <div style={{ fontSize: "1.6rem", fontWeight: 900, color: s.avgConf > 0.7 ? "#34d399" : s.avgConf > 0.5 ? "#fbbf24" : "#ef4444" }}>
-                {(s.avgConf * 100).toFixed(0)}%
-              </div>
-              <div style={{ display: "flex", alignItems: "center", gap: 4, marginTop: 4 }}>
-                <span style={{ width: 6, height: 6, borderRadius: "50%", background: getActivityColor(s.topActivity), display: "inline-block", flexShrink: 0 }} />
-                <span style={{ fontSize: "0.65rem", color: "#64748b", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{s.topActivity}</span>
-              </div>
-            </div>
-          ))}
+      {/* Row 3: Subject Leaderboard */}
+      <div className="card">
+        <div className="card-title">
+          <span>Subject Telemetry Directory ({filteredSubjects.length} / {stats.subjectSummaries?.length ?? 0})</span>
+          <span className="mono" style={{ fontSize: "0.72rem" }}>CLICK ANY ROW TO INSPECT</span>
         </div>
-      </motion.div>
+        <div className="nb-table-wrap" style={{ maxHeight: 360 }}>
+          <table className="nb-table">
+            <thead>
+              <tr>
+                <th>Subject ID</th>
+                <th>Inference Windows</th>
+                <th>Dominant Activity</th>
+                <th>Mean ML Confidence</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {filteredSubjects.map((s) => (
+                <tr key={s.id} style={{ cursor: "pointer" }} onClick={() => onSelectSubject(s.id)}>
+                  <td className="mono" style={{ fontWeight: 800 }}>SUB_{s.id}</td>
+                  <td className="mono">{s.totalFrames.toLocaleString()}</td>
+                  <td>
+                    <ActivityBadge activity={s.topActivity} size="sm" />
+                  </td>
+                  <td className="mono" style={{ fontWeight: 800 }}>
+                    {(s.avgConf * 100).toFixed(1)}%
+                  </td>
+                  <td>
+                    <button
+                      className="nb-btn nb-btn-cyan"
+                      style={{ padding: "0.28rem 0.6rem", fontSize: "0.7rem" }}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onSelectSubject(s.id);
+                      }}
+                    >
+                      Inspect
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
     </div>
   );
 }

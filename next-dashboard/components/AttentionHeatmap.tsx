@@ -1,56 +1,69 @@
 "use client";
-import { motion } from "framer-motion";
 
-interface AttentionHeatmapProps {
-  values: number[]; // 0-1 normalized
-}
-
-export default function AttentionHeatmap({ values }: AttentionHeatmapProps) {
-  const max = Math.max(...values, 0.001);
-  const normalized = values.map((v) => v / max);
-
-  function heatColor(t: number) {
-    // Magma-like: black → purple → orange → yellow
-    const stops = [
-      [0, [0, 0, 0]],
-      [0.25, [60, 9, 108]],
-      [0.5, [163, 44, 97]],
-      [0.75, [240, 130, 40]],
-      [1, [252, 253, 191]],
-    ] as [number, number[]][];
-
-    for (let i = 0; i < stops.length - 1; i++) {
-      const [t0, c0] = stops[i];
-      const [t1, c1] = stops[i + 1];
-      if (t >= t0 && t <= t1) {
-        const f = (t - t0) / (t1 - t0);
-        const r = Math.round(c0[0] + f * (c1[0] - c0[0]));
-        const g = Math.round(c0[1] + f * (c1[1] - c0[1]));
-        const b = Math.round(c0[2] + f * (c1[2] - c0[2]));
-        return `rgb(${r},${g},${b})`;
-      }
-    }
-    return "rgb(252,253,191)";
-  }
+export default function AttentionHeatmap({
+  attention,
+  title = "Kinetic Energy Envelope (20 Bins)",
+}: {
+  attention: number[];
+  title?: string;
+}) {
+  const bins = attention?.length ? attention.slice(0, 20) : new Array(20).fill(0);
+  const maxVal = Math.max(...bins, 0.0001);
 
   return (
     <div>
-      <div className="text-xs uppercase tracking-widest mb-2" style={{ color: "#475569" }}>Temporal Attention Map</div>
-      <div className="flex gap-0.5 h-10 items-end rounded-lg overflow-hidden">
-        {normalized.map((v, i) => (
-          <motion.div
-            key={i}
-            className="flex-1 rounded-sm"
-            style={{ height: `${Math.max(v * 100, 8)}%`, backgroundColor: heatColor(v), minWidth: 2 }}
-            initial={{ scaleY: 0, originY: 1 }}
-            animate={{ scaleY: 1 }}
-            transition={{ duration: 0.4, delay: i * 0.01 }}
-          />
-        ))}
+      <div className="card-title" style={{ marginBottom: "0.75rem" }}>
+        <span>{title}</span>
+        <span className="mono" style={{ fontSize: "0.7rem" }}>200 SAMPLES</span>
       </div>
-      <div className="flex justify-between mt-1 text-xs" style={{ color: "#475569" }}>
-        <span>t=0</span>
-        <span>t=T</span>
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: `repeat(${bins.length}, minmax(0, 1fr))`,
+          gap: "4px",
+          padding: "0.6rem",
+          background: "#09090B",
+          border: "2.5px solid #09090B",
+        }}
+      >
+        {bins.map((v, i) => {
+          const norm = v / maxVal;
+          const bg =
+            norm > 0.75
+              ? "#FF5C5C"
+              : norm > 0.5
+              ? "#FFE600"
+              : norm > 0.25
+              ? "#A3E635"
+              : "#22D3EE";
+          return (
+            <div
+              key={i}
+              title={`Bin ${i + 1}: ${(v * 100).toFixed(2)}%`}
+              style={{
+                height: 36,
+                background: bg,
+                opacity: Math.max(0.25, norm),
+                border: "1px solid #09090B",
+              }}
+            />
+          );
+        })}
+      </div>
+      <div
+        className="mono"
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          fontSize: "0.68rem",
+          fontWeight: 700,
+          marginTop: "0.4rem",
+          color: "#52525B",
+        }}
+      >
+        <span>t = 0ms</span>
+        <span>PEAK KINETIC ACTIVITY</span>
+        <span>t = 2000ms</span>
       </div>
     </div>
   );

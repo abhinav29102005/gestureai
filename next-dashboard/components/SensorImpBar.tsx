@@ -1,37 +1,54 @@
 "use client";
 import { SENSOR_LABELS } from "@/lib/types";
-import { motion } from "framer-motion";
 
-interface SensorBarProps {
+const BAR_COLORS = [
+  "#60A5FA",
+  "#60A5FA",
+  "#60A5FA",
+  "#A3E635",
+  "#FB923C",
+  "#FB923C",
+  "#FB923C",
+  "#22D3EE",
+];
+
+export default function SensorImpBar({
+  values,
+  title = "8-Axis Sensor Attribution",
+}: {
   values: number[];
   title?: string;
-}
-
-const SENSOR_COLORS = ["#60a5fa","#f472b6","#34d399","#00f2fe","#a78bfa","#fbbf24","#fb923c","#14b8a6"];
-
-export default function SensorImpBar({ values, title = "Sensor Attribution" }: SensorBarProps) {
-  const max = Math.max(...values, 0.001);
+}) {
+  const safeVals = values?.length === 8 ? values : new Array(8).fill(0.125);
+  const maxVal = Math.max(...safeVals, 0.01);
 
   return (
     <div>
-      {title && <div className="text-xs uppercase tracking-widest mb-3" style={{ color: "#475569" }}>{title}</div>}
-      <div className="space-y-2">
-        {SENSOR_LABELS.map((label, i) => {
-          const pct = (values[i] ?? 0) / max;
-          const color = SENSOR_COLORS[i];
+      <div className="card-title">{title}</div>
+      <div style={{ display: "flex", flexDirection: "column", gap: "0.55rem" }}>
+        {SENSOR_LABELS.map((label, idx) => {
+          const v = safeVals[idx] ?? 0;
+          const pct = (v * 100).toFixed(1);
+          const w = Math.max(4, (v / maxVal) * 100);
           return (
-            <div key={label} className="flex items-center gap-2">
-              <div className="w-16 text-xs text-right shrink-0" style={{ color: "#64748b" }}>{label}</div>
-              <div className="flex-1 h-4 rounded-full overflow-hidden" style={{ background: "#1e2d45" }}>
-                <motion.div
-                  initial={{ width: 0 }}
-                  animate={{ width: `${pct * 100}%` }}
-                  transition={{ duration: 0.8, ease: "easeOut", delay: i * 0.05 }}
-                  className="h-full rounded-full"
-                  style={{ background: `linear-gradient(90deg, ${color}88, ${color})` }}
+            <div key={label} style={{ display: "grid", gridTemplateColumns: "82px 1fr 56px", alignItems: "center", gap: "0.6rem" }}>
+              <span className="mono" style={{ fontSize: "0.75rem", fontWeight: 800 }}>
+                {label}
+              </span>
+              <div style={{ height: 18, background: "#F4F4F0", border: "2px solid #09090B", position: "relative" }}>
+                <div
+                  style={{
+                    width: `${w}%`,
+                    height: "100%",
+                    background: BAR_COLORS[idx],
+                    borderRight: "2px solid #09090B",
+                    transition: "width 0.3s ease",
+                  }}
                 />
               </div>
-              <div className="w-10 text-xs shrink-0" style={{ color }}>{(values[i] * 100).toFixed(1)}%</div>
+              <span className="mono" style={{ fontSize: "0.75rem", fontWeight: 800, textAlign: "right" }}>
+                {pct}%
+              </span>
             </div>
           );
         })}

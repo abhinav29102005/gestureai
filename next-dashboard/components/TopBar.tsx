@@ -1,50 +1,54 @@
 "use client";
-import { Search, Bell, Cpu, HardDrive, Download } from "lucide-react";
+import { Search, Download, WifiOff } from "lucide-react";
 
-export default function TopBar({ typedTitle }: { typedTitle: string }) {
+interface TopBarProps {
+  typedTitle: string;
+  searchQuery: string;
+  onSearchChange: (q: string) => void;
+  onExportCSV: () => void;
+}
+
+export default function TopBar({
+  typedTitle,
+  searchQuery,
+  onSearchChange,
+  onExportCSV,
+}: TopBarProps) {
   return (
-    <div className="app-topbar">
-      <div className="topbar-left">
-        <h2 className="page-title">{typedTitle}<span className="cursor">|</span></h2>
+    <header className="app-topbar">
+      <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
+        <h1 className="page-title">
+          {typedTitle}
+          <span className="cursor" />
+        </h1>
       </div>
 
-      <div className="topbar-center">
+      <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", flexWrap: "wrap" }}>
         <div className="search-box">
-          <Search size={16} color="#475569" />
-          <input type="text" placeholder="Search subjects, activities, or logs..." />
+          <Search size={16} strokeWidth={2.5} />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => onSearchChange(e.target.value)}
+            placeholder="Filter subject ID (e.g. 1600) or activity..."
+          />
           <kbd className="search-kbd">/</kbd>
         </div>
-      </div>
 
-      <div className="topbar-right">
-        {/* System Health Mocks */}
-        <div className="system-health">
-          <div className="health-item">
-            <Cpu size={14} color="#94a3b8" />
-            <span className="health-label">CPU</span>
-            <div className="health-bar-mini">
-              <div className="health-fill" style={{ width: '24%', background: '#34d399' }} />
-            </div>
-          </div>
-          <div className="health-item">
-            <HardDrive size={14} color="#94a3b8" />
-            <span className="health-label">MEM</span>
-            <div className="health-bar-mini">
-              <div className="health-fill" style={{ width: '42%', background: '#fbbf24' }} />
-            </div>
-          </div>
-        </div>
+        <span
+          className="badge"
+          style={{ background: "#A3E635", padding: "0.42rem 0.75rem", fontSize: "0.72rem" }}
+          title="All data served statically from JSON — no backend server required"
+        >
+          <WifiOff size={14} strokeWidth={2.5} />
+          ZERO-BACKEND STATIC
+        </span>
 
-        <button className="icon-btn">
-          <Bell size={20} />
-          <span className="notification-dot" />
-        </button>
-
-        <button className="export-btn">
-          <Download size={16} />
+        <button className="nb-btn" onClick={onExportCSV}>
+          <Download size={15} strokeWidth={2.8} />
           <span>Export CSV</span>
         </button>
       </div>
-    </div>
+    </header>
   );
 }

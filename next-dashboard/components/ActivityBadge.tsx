@@ -1,5 +1,4 @@
 "use client";
-import { motion } from "framer-motion";
 import { getActivityColor } from "@/lib/types";
 
 interface ActivityBadgeProps {
@@ -10,22 +9,26 @@ interface ActivityBadgeProps {
 
 export default function ActivityBadge({ activity, confidence, size = "md" }: ActivityBadgeProps) {
   const color = getActivityColor(activity);
-  const padding = size === "sm" ? "px-2 py-0.5 text-xs" : size === "lg" ? "px-4 py-2 text-base" : "px-3 py-1 text-sm";
+  const pad = size === "lg" ? "0.45rem 0.9rem" : size === "sm" ? "0.2rem 0.5rem" : "0.3rem 0.65rem";
+  const fontSize = size === "lg" ? "0.9rem" : size === "sm" ? "0.68rem" : "0.75rem";
 
   return (
-    <motion.span
-      key={activity}
-      initial={{ scale: 0.8, opacity: 0 }}
-      animate={{ scale: 1, opacity: 1 }}
-      transition={{ type: "spring", stiffness: 300 }}
-      className={`inline-flex items-center gap-1.5 rounded-full font-semibold ${padding}`}
-      style={{ backgroundColor: `${color}18`, color, border: `1px solid ${color}40` }}
+    <span
+      className="badge"
+      style={{
+        padding: pad,
+        fontSize,
+        background: "#FFFFFF",
+        borderLeft: `8px solid ${color}`,
+      }}
     >
-      <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ backgroundColor: color }} />
-      {activity}
+      <span className="badge-dot" style={{ background: color }} />
+      <span>{activity}</span>
       {confidence !== undefined && (
-        <span className="opacity-70 text-xs">({(confidence * 100).toFixed(0)}%)</span>
+        <span className="mono" style={{ marginLeft: 4, fontWeight: 800, color: "#09090B" }}>
+          {(confidence * 100).toFixed(1)}%
+        </span>
       )}
-    </motion.span>
+    </span>
   );
 }

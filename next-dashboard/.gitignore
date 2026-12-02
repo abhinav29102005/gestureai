@@ -1,5 +1,6 @@
 # ── Next.js build output ──────────────────────────────────────
 .next
+out
 .vercel
 
 # ── OpenNext / Cloudflare build output ───────────────────────
