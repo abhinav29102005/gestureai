@@ -1,74 +1,77 @@
-# GesturAI Machine Learning Suite 🚀
+# GesturAI — ML & Statistical Pattern Recognition Suite
 
-![GesturAI Hero](data/outputs/hero.png)
+**Live Dashboard (Zero-Backend Static):** [https://gestureai.abhinavkumarsingh.tech](https://gestureai.abhinavkumarsingh.tech)
 
-GesturAI is an industrial gesture recognition system designed for high-throughput sensor data analysis. It leverages a rigorous **Classical Machine Learning and Statistical Pattern Recognition** pipeline—combining Time/Frequency Feature Engineering, Ensemble Learning (Random Forest + Gradient Boosting), and transparent explainability to achieve state-of-the-art accuracy in human activity recognition (HAR).
-
-### 🌐 Live Demo
-- **Streamlit Dashboard**: [ai-grp-est-2.onrender.com](https://ai-grp-est-2.onrender.com/)
-
----
-
-## 🧠 Machine Learning & Pattern Recognition Architecture
-
-GesturAI aligns directly with the core disciplines of machine learning and statistical pattern recognition:
-
-### 1. Data Pre-Processing & Feature Engineering (Data Reduction)
-Extracts 159 time-domain and frequency-domain statistical moments from 200-sample sliding windows (2 seconds at 100 Hz):
-- **Central Tendency & Dispersion**: Mean, Median, Variance, Standard Deviation, Range (Peak-to-Peak), Interquartile Range (IQR), Mean Absolute Deviation (MAD).
-- **Extremes & Kinematics**: Min, Max, 10th & 90th Percentiles, Root Mean Square (RMS).
-- **Dynamics & Jerk**: First-order differential standard deviation ($\Delta\text{acc}$, $\Delta\text{gyro}$).
-- **Frequency Domain**: Fast Fourier Transform (FFT) spectral energy, peak dominant frequency, spectral mean.
-- **Cross-Axis Correlations**: Spatial sensor synergy (Acc X-Y, X-Z, Y-Z, Gyro X-Y, X-Z, Y-Z, AccRes-GyroRes).
-
-### 2. Physics Layer (Rotation Invariance)
-Combines orthogonal sensor axes into resultant magnitudes:
-$$a_{res} = \sqrt{a_x^2 + a_y^2 + a_z^2}, \quad g_{res} = \sqrt{g_x^2 + g_y^2 + g_z^2}$$
-Ensures activity classification is robust regardless of watch/phone orientation.
-
-### 3. Classification Benchmark & Ensemble Learning
-Trained and evaluated across standard classification algorithms:
-- **Logistic Regression**: Multinomial linear decision boundaries.
-- **Naïve Bayes (GaussianNB)**: Conditional probability feature modeling.
-- **K-Nearest Neighbours (K-NN)**: Non-parametric distance-weighted voting.
-- **Support Vector Machine (Linear SVM)**: Maximum-margin hyperplane classification.
-- **Tree-Based Methods**: Decision Tree baseline.
-- **Bagging (Random Forests)**: Ensemble of decorrelated deep trees.
-- **Boosting (HistGradientBoosting / XGBoost class & AdaBoost)**: Gradient-boosted additive decision trees.
-- **Production Ensemble**: Weighted soft-voting ensemble of Random Forest and HistGradientBoosting achieving **73.0% accuracy** and **98.4% macro specificity** on unseen test subjects across 18 classes.
-
-### 4. Regression & Regularization Module
-Models continuous resultant kinetic acceleration from tri-axial sensor inputs:
-- Linear Regression, Multiple Linear Regression, Polynomial Regression (Degree 2)
-- Ridge Regularization (L2) and Lasso Regularization (L1)
-- Evaluated via RMSE, MAE, Pearson Correlation, and $R^2$.
-
-### 5. Unsupervised Clustering & Association Rules
-- **Hierarchical Clustering**: Agglomerative clustering (Ward Linkage) discovers activity archetypes (dynamic vs. fine motor).
-- **Density-Based Clustering (DBSCAN)**: Isolates core gesture clusters and movement noise.
-- **Association Rule Learning (Apriori Algorithm)**: Mines frequent sequential transitions between activities (Support, Confidence, Lift).
+GesturAI is an 8-axis human activity recognition (HAR) system built on **Classical Machine Learning and Statistical Pattern Recognition** (WISDM v2.0 watch dataset, 3.44M+ records, 51 subjects, 18 activity classes). It includes:
+- A **Neo-Brutalist Next.js Dashboard** (`next-dashboard/`) that runs **100% locally or on Cloudflare Pages without any backend** using precomputed JSON data, with **System / Light / Dark** modes.
+- A **Python ML Pipeline** (`src/`) covering preprocessing, 159-feature extraction, 9-model classification benchmarks, polynomial regression with L1/L2 regularization, hierarchical & DBSCAN clustering, Apriori association rules, and a Streamlit + Flask suite.
 
 ---
 
-## 📊 Dataset Information
+## ⚡ One-Command Local Quick Start (Windows, macOS & Linux)
 
-GesturAI is trained on the **WISDM v2.0 Dataset**.
+### Option A: Run the Neo-Brutalist Web Dashboard (Recommended — Works on Any Device, No Python/Backend Needed)
+Requires **Node.js 18+**. Works identically on **Windows (PowerShell/CMD), macOS, and Linux**:
 
-📥 **Raw Dataset**: [WISDM Smartphone and Smartwatch Activity and Biometrics Dataset – UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/507/wisdm+smartphone+and+smartwatch+activity+and+biometrics+dataset)
+```bash
+cd next-dashboard && npm install && npm run dev
+```
+Open **[http://localhost:3000](http://localhost:3000)** in your browser.
 
-📦 **Processed CSV**: [processed_full_dataset.csv – Google Drive](https://drive.google.com/file/d/1IUKuPwNSmLtwD1q21ZSC0GmHhAsrX0a7/view?usp=sharing)
+---
 
-| Metric | Value |
-| :--- | :--- |
-| **Total Records** | 3,440,324 |
-| **Subjects** | 51 (Subject-Independent Split) |
-| **Activities** | 18 |
-| **Inference Frames** | 34,326 |
-| **Sensor Axes** | 8 (Acc XYZ + Res, Gyro XYZ + Res) |
-| **Test Accuracy** | 73.0% (Unseen Test Subjects) |
-| **Macro Specificity** | 98.4% |
+### Option B: Run the Full Python ML Pipeline + Streamlit Dashboard (One Command)
+Requires **Python 3.10+**.
 
-**18 Activities**: Walking, Jogging, Stairs, Sitting, Standing, Typing, Brushing Teeth, Eating Soup, Eating Chips, Eating Pasta, Drinking, Eating Sandwich, Kicking, Playing Catch, Dribbling, Writing, Clapping, Folding Clothes.
+**macOS / Linux (Bash/Zsh):**
+```bash
+python3 -m venv venv && source venv/bin/activate && pip install -r requirements.txt && python src/controller.py dev
+```
+
+**Windows (PowerShell):**
+```powershell
+python -m venv venv; .\venv\Scripts\Activate.ps1; pip install -r requirements.txt; python src\controller.py dev
+```
+
+**Windows (Command Prompt / CMD):**
+```cmd
+python -m venv venv && venv\Scripts\activate.bat && pip install -r requirements.txt && python src\controller.py dev
+```
+
+*(To retrain all ML models from scratch and regenerate JSON/Parquet outputs before launching, replace `dev` with `all` — e.g., `python src/controller.py all`)*
+
+---
+
+## 📊 Verified Pipeline Outputs & Metrics
+
+All metrics below are generated by `src/main.py` on an **80/20 subject-independent split** (unseen test subjects) and exported to `data/outputs/` and `next-dashboard/public/data/outputs/`.
+
+### 1. Classification Benchmark (18 Activity Classes)
+| Model | Accuracy | Sensitivity (Recall) | Specificity | Precision | F1 (Weighted) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Production Ensemble (RF + HistGradientBoosting)** | **73.01%** | **73.28%** | **98.41%** | **74.60%** | **73.14%** |
+| HistGradientBoosting | 72.81% | 73.08% | 98.40% | 74.60% | 72.91% |
+| Linear SVM | 69.98% | 70.57% | 98.23% | 69.96% | 68.86% |
+| Logistic Regression | 69.00% | 69.47% | 98.17% | 69.96% | 68.48% |
+| Random Forest (Bagging) | 68.28% | 68.59% | 98.13% | 69.82% | 68.02% |
+| Multilayer Perceptron (MLP) | 67.41% | 67.96% | 98.08% | 67.86% | 66.96% |
+| K-Nearest Neighbours (K-NN) | 63.93% | 64.41% | 97.88% | 65.38% | 63.76% |
+| Decision Tree | 56.21% | 56.53% | 97.42% | 57.43% | 56.46% |
+| Naïve Bayes (GaussianNB) | 52.27% | 52.90% | 97.19% | 53.52% | 50.37% |
+| AdaBoost | 28.60% | 28.29% | 95.79% | 25.96% | 22.33% |
+
+### 2. Regression & Regularization (`regression_metrics.json`)
+Predicts continuous resultant acceleration $a_{res} = \sqrt{a_x^2 + a_y^2 + a_z^2}$ from tri-axial inputs:
+- **Lasso Regularization (L1)**: RMSE `0.3736`, MAE `0.2738`, $R^2$ `0.1194`, Correlation `0.3505`
+- **Ridge Regularization (L2)**: RMSE `0.3807`, MAE `0.2705`, $R^2$ `0.0857`, Correlation `0.3428`
+- **Polynomial Regression (Deg 2)**: RMSE `0.3807`, MAE `0.2705`, $R^2$ `0.0856`, Correlation `0.3428`
+- **Multiple Linear Regression**: RMSE `0.3824`, MAE `0.2803`, $R^2$ `0.0775`, Correlation `0.2951`
+
+### 3. Clustering & Association Rules (`clustering_metrics.json`, `association_rules.json`)
+- **Hierarchical Agglomerative (Ward)**: Silhouette `0.1904`
+- **K-Means**: Silhouette `0.2092`
+- **DBSCAN**: `6` dense clusters (`1,277` noise points)
+- **Apriori Association Rules**: `17` sequential activity transition rules mined (Support, Confidence, Lift)
 
 ---
 
@@ -76,39 +79,34 @@ GesturAI is trained on the **WISDM v2.0 Dataset**.
 
 ```text
 gestureai/
-├── data/
-│   ├── raw/                    # Original WISDM dataset
-│   ├── processed/              # Preprocessed CSVs, feature caches, encoders
-│   ├── outputs/                # Benchmark tables, Confusion Matrix, Feature Importance
-│   └── results/                # Precomputed subject-specific Parquet inference files
-├── models/                     # Saved best ML model (best_model.joblib)
-├── reports/                    # Industrial evaluation and design reports
-├── src/                        # Core source code
-│   ├── model.py                # ML models, feature extraction, ensemble definition
-│   ├── main.py                 # Full ML training & evaluation pipeline
-│   ├── api.py                  # High-throughput Flask sensor API
-│   ├── dashboard.py            # Streamlit 6-Tab Industrial Master Suite
-│   ├── controller.py           # Central orchestrator for the environment
-│   ├── precompute_results.py   # Batch ML inference and XAI Parquet exporter
-│   ├── export_csv.py           # Data merging and export utility
-│   ├── generate_missing_plots.py # Visual asset generation
-│   └── check_rows.py           # Data row validation utility
-├── requirements.txt            # Project dependencies
+├── next-dashboard/             # Neo-Brutalist Next.js Static App (Zero-Backend)
+│   ├── app/                    # App Router pages, layout, Neo-Brutalism CSS
+│   ├── components/             # GlobalView, SubjectView, BenchmarksView, ThemeToggle, etc.
+│   ├── lib/types.ts            # TypeScript models & activity color tokens
+│   └── public/data/
+│       ├── results/            # manifest.json, global_stats.json, sub_1600..1650.json
+│       └── outputs/            # Benchmark, regression, clustering & Apriori JSONs
+├── src/                        # Python ML & Pattern Recognition Pipeline
+│   ├── model.py                # 159-feature extractor & GestureMLClassifier (RF + HGB)
+│   ├── main.py                 # Preprocessing, regression, 9-model benchmark, clustering, Apriori
+│   ├── precompute_results.py   # Exports Parquet & static JSONs to next-dashboard/public/data/
+│   ├── controller.py           # Cross-platform launcher (train / train-fresh / dev / all)
+│   ├── dashboard.py            # Streamlit 6-tab dashboard
+│   └── api.py                  # Flask streaming API
+├── data/outputs/               # Generated JSON metrics & diagnostic plots
+├── requirements.txt            # Python dependencies
 └── README.md                   # This file
 ```
 
 ---
 
-## ⚡ Quick Start
+## 🛠️ Static Build & Cloudflare Pages Deployment
 
-### 1. Installation
+To rebuild the static site and export `next-dashboard/out/` on any OS:
 ```bash
-pip install -r requirements.txt
+cd next-dashboard && npm install && npm run build
 ```
-
-### 2. Using the Controller
-| Command | Description |
-| :--- | :--- |
-| `python src/controller.py train` | Run the complete ML training pipeline and precompute inference |
-| `python src/controller.py dev` | Start the Flask streaming API and Streamlit dashboard |
-| `python src/controller.py all` | Clean cache, retrain models, and deploy the application |
+To regenerate the frontend JSON files from `data/results/*.parquet`:
+```bash
+python src/precompute_results.py --json-only
+```
