@@ -8,6 +8,34 @@ import SubjectView from "@/components/SubjectView";
 import BenchmarksView from "@/components/BenchmarksView";
 import ImprovementsView from "@/components/ImprovementsView";
 import { GlobalStats, SubjectData, formatNumber, getActivityColor } from "@/lib/types";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+
+const PAGE_META: Record<NavTab, { tag: string; title: string; subtitle: string; bg: string }> = {
+  overview: {
+    tag: "PAGE 01",
+    title: "Global Overview",
+    subtitle: "Population-wide activity distribution, confidence radar, and 51-subject telemetry directory.",
+    bg: "#FFE600",
+  },
+  subject: {
+    tag: "PAGE 02",
+    title: "Subject & Live Stream",
+    subtitle: "Per-subject 8-axis sensor waveform playback, confidence timeline, and kinetic energy envelope.",
+    bg: "#22D3EE",
+  },
+  benchmarks: {
+    tag: "PAGE 03",
+    title: "ML Benchmarks & Rules",
+    subtitle: "9-classifier evaluation, polynomial regression (L1/L2), clustering (Ward + DBSCAN), and Apriori rules.",
+    bg: "#A3E635",
+  },
+  architecture: {
+    tag: "PAGE 04",
+    title: "Pipeline & Theory",
+    subtitle: "End-to-end Classical ML & Statistical Pattern Recognition methodology and syllabus alignment.",
+    bg: "#C084FC",
+  },
+};
 
 export default function Home() {
   const [subjects, setSubjects] = useState<string[]>([]);
@@ -19,18 +47,6 @@ export default function Home() {
   const [loading, setLoading] = useState(true);
   const [subLoading, setSubLoading] = useState(false);
   const [gLoading, setGLoading] = useState(true);
-  const [typed, setTyped] = useState("");
-
-  const TITLE = "GesturAI // ML Analytics Suite";
-
-  useEffect(() => {
-    let i = 0;
-    const t = setInterval(() => {
-      setTyped(TITLE.slice(0, ++i));
-      if (i >= TITLE.length) clearInterval(t);
-    }, 45);
-    return () => clearInterval(t);
-  }, []);
 
   /* Load static manifest.json (no backend) */
   useEffect(() => {
@@ -98,13 +114,23 @@ export default function Home() {
     setActiveTab("subject");
   };
 
+  const stepSubject = (delta: number) => {
+    if (!subjects.length) return;
+    const idx = subjects.indexOf(selSub);
+    const nextIdx = (idx + delta + subjects.length) % subjects.length;
+    setSelSub(subjects[nextIdx]);
+  };
+
+  const meta = PAGE_META[activeTab];
+
   return (
     <div className="app-container">
       <Sidebar activeTab={activeTab} onTabChange={setActiveTab} />
 
       <main className="app-main">
         <TopBar
-          typedTitle={typed}
+          pageTag={meta.tag}
+          pageTitle={meta.title}
           searchQuery={searchQuery}
           onSearchChange={setSearchQuery}
           onExportCSV={handleExportCSV}
@@ -120,123 +146,151 @@ export default function Home() {
         </div>
 
         <div className="wrapper">
-          {/* Header / Subject Picker Row */}
+          {/* Page-Specific Hero Banner */}
           <div
+            className="card"
             style={{
+              background: meta.bg,
+              color: "#09090B",
               display: "flex",
               justifyContent: "space-between",
               alignItems: "center",
               flexWrap: "wrap",
               gap: "1rem",
+              padding: "1.1rem 1.35rem",
             }}
           >
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.6rem" }}>
-              {[
-                { label: "ENSEMBLE ACC", value: "73.0%", bg: "#A3E635" },
-                { label: "SPECIFICITY", value: "98.4%", bg: "#22D3EE" },
-                { label: "DATASET", value: "3.44M+", bg: "#FFE600" },
-                { label: "CLASSES", value: "18", bg: "#C084FC" },
-              ].map((p) => (
-                <div
-                  key={p.label}
-                  className="badge badge-accent"
-                  style={{ background: p.bg, padding: "0.45rem 0.8rem", fontSize: "0.75rem" }}
-                >
-                  <span>{p.label}:</span>
-                  <span className="mono" style={{ fontWeight: 900 }}>{p.value}</span>
-                </div>
-              ))}
+            <div>
+              <div className="mono" style={{ fontSize: "0.72rem", fontWeight: 800 }}>
+                {meta.tag} // GESTURAI ML SUITE
+              </div>
+              <div style={{ fontSize: "1.55rem", fontWeight: 900, lineHeight: 1.15, marginTop: 2 }}>
+                {meta.title}
+              </div>
+              <div style={{ fontSize: "0.85rem", fontWeight: 600, marginTop: 4 }}>
+                {meta.subtitle}
+              </div>
             </div>
 
-            <div className="subject-picker">
-              <label htmlFor="sub-select">Subject Context</label>
-              <select
-                id="sub-select"
-                value={selSub}
-                disabled={loading}
-                onChange={(e) => {
-                  setSelSub(e.target.value);
-                  setActiveTab("subject");
-                }}
-              >
-                {subjects.map((s) => (
-                  <option key={s} value={s}>
-                    Subject {s}
-                  </option>
-                ))}
-              </select>
-            </div>
+            {activeTab === "subject" && (
+              <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+                <button
+                  className="nb-btn nb-btn-white"
+                  style={{ padding: "0.45rem 0.65rem" }}
+                  onClick={() => stepSubject(-1)}
+                  title="Previous Subject"
+                >
+                  <ChevronLeft size={16} />
+                </button>
+                <div className="subject-picker" style={{ background: "#FFFFFF" }}>
+                  <label htmlFor="sub-select">Subject</label>
+                  <select
+                    id="sub-select"
+                    value={selSub}
+                    disabled={loading}
+                    onChange={(e) => setSelSub(e.target.value)}
+                  >
+                    {subjects.map((s) => (
+                      <option key={s} value={s}>
+                        SUB_{s}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <button
+                  className="nb-btn nb-btn-white"
+                  style={{ padding: "0.45rem 0.65rem" }}
+                  onClick={() => stepSubject(1)}
+                  title="Next Subject"
+                >
+                  <ChevronRight size={16} />
+                </button>
+              </div>
+            )}
+
+            {activeTab === "overview" && (
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
+                <span className="badge badge-accent" style={{ background: "#FFFFFF" }}>3.44M+ RECORDS</span>
+                <span className="badge badge-accent" style={{ background: "#A3E635" }}>18 CLASSES</span>
+                <span className="badge badge-accent" style={{ background: "#22D3EE" }}>51 SUBJECTS</span>
+              </div>
+            )}
           </div>
 
-          {/* KPI CARDS */}
-          {gLoading ? (
-            <div className="grid-4">
-              {[...Array(4)].map((_, i) => (
-                <div key={i} className="shimmer" style={{ height: 125 }} />
-              ))}
-            </div>
-          ) : globalStats ? (
-            <div className="grid-4">
-              <StatCard
-                label="Subjects Analyzed"
-                value={String(globalStats.totalSubjects ?? 0)}
-                sub="WISDM v2.0 watch dataset"
-                accent="yellow"
-                tag="SBJ"
-              />
-              <StatCard
-                label="Inference Windows"
-                value={formatNumber(globalStats.totalFrames)}
-                sub="200-sample sliding windows"
-                accent="cyan"
-                tag="WIN"
-              />
-              <StatCard
-                label="Ensemble Accuracy"
-                value="73.0%"
-                sub="Unseen test subjects (18 classes)"
-                accent="lime"
-                tag="ACC"
-              />
-              <StatCard
-                label="Macro Specificity"
-                value="98.4%"
-                sub="Sub-1.5ms CPU · Static JSON"
-                accent="violet"
-                tag="SPC"
-              />
-            </div>
-          ) : null}
-
-          {/* ACTIVITY LEGEND */}
-          {globalStats && !gLoading && (
-            <div className="legend-strip">
-              {(globalStats.activityBreakdown ?? []).map((a) => (
-                <span key={a.name} className="badge" style={{ borderLeft: `8px solid ${getActivityColor(a.name)}` }}>
-                  <span className="badge-dot" style={{ background: getActivityColor(a.name) }} />
-                  {a.name}
-                </span>
-              ))}
-            </div>
-          )}
-
-          {/* TAB CONTENT */}
+          {/* PAGE 01: OVERVIEW */}
           {activeTab === "overview" && (
-            gLoading ? (
-              <div className="grid-2">
-                {[...Array(4)].map((_, i) => (
-                  <div key={i} className="shimmer" style={{ height: 300 }} />
-                ))}
-              </div>
-            ) : globalStats ? (
-              <GlobalView
-                stats={globalStats}
-                searchQuery={searchQuery}
-                onSelectSubject={handleSelectSubject}
-              />
-            ) : null
+            <>
+              {gLoading ? (
+                <div className="grid-4">
+                  {[...Array(4)].map((_, i) => (
+                    <div key={i} className="shimmer" style={{ height: 125 }} />
+                  ))}
+                </div>
+              ) : globalStats ? (
+                <div className="grid-4">
+                  <StatCard
+                    label="Subjects Analyzed"
+                    value={String(globalStats.totalSubjects ?? 0)}
+                    sub="WISDM v2.0 watch dataset"
+                    accent="yellow"
+                    tag="SBJ"
+                  />
+                  <StatCard
+                    label="Inference Windows"
+                    value={formatNumber(globalStats.totalFrames)}
+                    sub="200-sample sliding windows"
+                    accent="cyan"
+                    tag="WIN"
+                  />
+                  <StatCard
+                    label="Ensemble Accuracy"
+                    value="73.0%"
+                    sub="Unseen test subjects (18 classes)"
+                    accent="lime"
+                    tag="ACC"
+                  />
+                  <StatCard
+                    label="Macro Specificity"
+                    value="98.4%"
+                    sub="Sub-1.5ms CPU · Static JSON"
+                    accent="violet"
+                    tag="SPC"
+                  />
+                </div>
+              ) : null}
+
+              {globalStats && !gLoading && (
+                <div className="legend-strip">
+                  {(globalStats.activityBreakdown ?? []).map((a) => (
+                    <span
+                      key={a.name}
+                      className="badge"
+                      style={{ borderLeft: `8px solid ${getActivityColor(a.name)}` }}
+                    >
+                      <span className="badge-dot" style={{ background: getActivityColor(a.name) }} />
+                      {a.name}
+                    </span>
+                  ))}
+                </div>
+              )}
+
+              {gLoading ? (
+                <div className="grid-2">
+                  {[...Array(4)].map((_, i) => (
+                    <div key={i} className="shimmer" style={{ height: 300 }} />
+                  ))}
+                </div>
+              ) : globalStats ? (
+                <GlobalView
+                  stats={globalStats}
+                  searchQuery={searchQuery}
+                  onSelectSubject={handleSelectSubject}
+                />
+              ) : null}
+            </>
           )}
 
+          {/* PAGE 02: SUBJECT & LIVE STREAM */}
           {activeTab === "subject" && (
             subLoading ? (
               <div className="grid-2">
@@ -250,14 +304,16 @@ export default function Home() {
               <div className="card">
                 <div className="card-title">No Subject Data Loaded</div>
                 <p style={{ margin: 0, fontWeight: 600 }}>
-                  Select a subject from the Subject Context dropdown above.
+                  Select a subject from the Subject selector above.
                 </p>
               </div>
             )
           )}
 
+          {/* PAGE 03: ML BENCHMARKS & RULES */}
           {activeTab === "benchmarks" && <BenchmarksView />}
 
+          {/* PAGE 04: PIPELINE & THEORY */}
           {activeTab === "architecture" && <ImprovementsView />}
         </div>
       </main>

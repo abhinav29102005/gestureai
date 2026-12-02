@@ -3,14 +3,16 @@ import { Search, Download, WifiOff } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 
 interface TopBarProps {
-  typedTitle: string;
+  pageTitle: string;
+  pageTag: string;
   searchQuery: string;
   onSearchChange: (q: string) => void;
   onExportCSV: () => void;
 }
 
 export default function TopBar({
-  typedTitle,
+  pageTitle,
+  pageTag,
   searchQuery,
   onSearchChange,
   onExportCSV,
@@ -18,8 +20,14 @@ export default function TopBar({
   return (
     <header className="app-topbar">
       <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
+        <span
+          className="mono badge badge-accent"
+          style={{ background: "#FFE600", fontSize: "0.75rem", padding: "0.3rem 0.55rem" }}
+        >
+          {pageTag}
+        </span>
         <h1 className="page-title">
-          {typedTitle}
+          {pageTitle}
           <span className="cursor" />
         </h1>
       </div>
