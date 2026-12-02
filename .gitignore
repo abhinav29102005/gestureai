@@ -173,4 +173,4 @@ next-dashboard/node_modules/
 
 # Allow Next.js source code in lib if needed
 !next-dashboard/lib/
-!next-dashboard/lib/**
+!next-dashboard/lib/**.wrangler/
