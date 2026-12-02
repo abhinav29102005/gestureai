@@ -122,13 +122,19 @@ gestureai/
 
 ---
 
-## 🛠️ Static Build & Cloudflare Pages Deployment
+## 🛠️ All Local Commands Reference
 
-To rebuild the static site and export `next-dashboard/out/` on any OS:
-```bash
-cd next-dashboard && npm install && npm run build
-```
-To regenerate the frontend JSON files from `data/results/*.parquet`:
-```bash
-python src/precompute_results.py --json-only
-```
+| Component | Command | Purpose |
+| :--- | :--- | :--- |
+| **Next.js UI (Dev)** | `cd next-dashboard && npm install && npm run dev` | Run Neo-Brutalist web dashboard locally at `http://localhost:3000` |
+| **Next.js UI (Static Build)** | `cd next-dashboard && npm run build` | Generate static backend-free bundle in `next-dashboard/out/` |
+| **Cloudflare Pages Deploy** | `cd next-dashboard && npx wrangler pages deploy out --project-name=ai-grp-est-2` | Deploy static `out/` bundle to Cloudflare Pages |
+| **Controller (Train)** | `python src/controller.py train` | Run ML training (uses cache) + precompute JSON/Parquet |
+| **Controller (Fresh Train)** | `python src/controller.py train-fresh` | Clear cache and retrain all ML models from scratch |
+| **Controller (Dev)** | `python src/controller.py dev` | Start Flask API + Streamlit 6-tab dashboard |
+| **Controller (All)** | `python src/controller.py all` | Fresh train + precompute + launch API & Streamlit |
+| **ML Training Only** | `python src/main.py` | Run preprocessing, regression, 9-model benchmark, clustering & Apriori |
+| **Batch Inference** | `python src/precompute_results.py` | Export per-subject `.parquet` & static `.json` telemetry |
+| **Fast JSON Export** | `python src/precompute_results.py --json-only` | Convert existing `data/results/*.parquet` to `next-dashboard/public/data/` JSONs |
+| **Streamlit Only** | `streamlit run src/dashboard.py` | Launch Streamlit Master Suite |
+| **Flask API Only** | `python src/api.py` | Launch Flask high-throughput sensor streaming API |
