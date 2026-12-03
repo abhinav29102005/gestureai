@@ -47,7 +47,8 @@ python -m venv venv && venv\Scripts\activate.bat && pip install -r requirements.
 GesturAI is trained on the **WISDM v2.0 Dataset** (Smartwatch Accelerometer + Gyroscope, 100 Hz).
 
 - 📥 **Raw Dataset (UCI ML Repository)**: [WISDM Smartphone and Smartwatch Activity and Biometrics Dataset](https://archive.ics.uci.edu/dataset/507/wisdm+smartphone+and+smartwatch+activity+and+biometrics+dataset) → extract into `data/raw/wisdm-dataset/`
-- 📦 **Processed CSV (Google Drive)**: [processed_full_dataset.csv](https://drive.google.com/file/d/1IUKuPwNSmLtwD1q21ZSC0GmHhAsrX0a7/view?usp=sharing) → place in `data/processed/processed_full_dataset.csv`
+- 📦 **Processed Dataset & Model Cache (GitHub Release `v2.0-data`)**: [Download `processed_full_dataset.csv`, `data_cache.joblib`, & `best_model.joblib`](https://github.com/abhinav29102005/gestureai/releases/tag/v2.0-data) → place CSV/cache in `data/processed/` and model in `models/`
+- 📦 **Processed CSV Mirror (Google Drive)**: [processed_full_dataset.csv](https://drive.google.com/file/d/1IUKuPwNSmLtwD1q21ZSC0GmHhAsrX0a7/view?usp=sharing) → place in `data/processed/processed_full_dataset.csv`
 
 | Metric | Value |
 | :--- | :--- |
