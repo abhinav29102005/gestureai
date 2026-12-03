@@ -175,3 +175,4 @@ next-dashboard/node_modules/
 !next-dashboard/lib/
 !next-dashboard/lib/**.wrangler/
 gestureai-code.zip
+.~lock.*

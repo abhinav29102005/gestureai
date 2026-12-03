@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import katex from "katex";
 import { Download, FileText, Presentation, Sigma } from "lucide-react";
 
@@ -199,36 +199,15 @@ function LatexBox({ tex }: { tex: string }) {
 }
 
 export default function ImprovementsView() {
-  const [verdictMd, setVerdictMd] = useState("");
-  const [innovationMd, setInnovationMd] = useState("");
   const [activeReport, setActiveReport] = useState<"verdict" | "innovation">("verdict");
-
-  useEffect(() => {
-    Promise.all([
-      fetch("/data/outputs/industrial_verdict_report.md").then((r) => (r.ok ? r.text() : "")),
-      fetch("/data/outputs/innovation_and_ui_report.md").then((r) => (r.ok ? r.text() : "")),
-    ])
-      .then(([vMd, iMd]) => {
-        setVerdictMd(vMd);
-        setInnovationMd(iMd);
-      })
-      .catch(() => {});
-  }, []);
-
-  const activeReportText = activeReport === "verdict" ? verdictMd : innovationMd;
-  const activeReportFilename =
-    activeReport === "verdict" ? "industrial_verdict_report.md" : "innovation_and_ui_report.md";
-
-  const downloadReport = () => {
-    if (!activeReportText) return;
-    const blob = new Blob([activeReportText], { type: "text/markdown;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = activeReportFilename;
-    a.click();
-    URL.revokeObjectURL(url);
-  };
+  const reportPdfUrl =
+    activeReport === "verdict"
+      ? "/GestureAI_Industrial_Verdict_Report.pdf"
+      : "/GestureAI_Innovation_UI_Report.pdf";
+  const reportPdfName =
+    activeReport === "verdict"
+      ? "GestureAI_Industrial_Verdict_Report.pdf"
+      : "GestureAI_Innovation_UI_Report.pdf";
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
@@ -397,50 +376,64 @@ export default function ImprovementsView() {
         </div>
       </div>
 
-      {/* INDUSTRIAL & INNOVATION REPORTS */}
+      {/* INDUSTRIAL & INNOVATION REPORTS (PDF) */}
       <div className="card">
         <div className="card-title" style={{ flexWrap: "wrap" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "0.55rem" }}>
             <FileText size={18} strokeWidth={2.6} />
-            <span>Technical &amp; Evaluation Reports</span>
+            <span>Technical &amp; Evaluation Reports (PDF)</span>
           </div>
           <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
             <button
               className={`nb-btn ${activeReport === "verdict" ? "nb-btn-lime" : "nb-btn-white"}`}
               onClick={() => setActiveReport("verdict")}
             >
-              Industrial Verdict Report
+              Industrial Verdict PDF
             </button>
             <button
               className={`nb-btn ${activeReport === "innovation" ? "nb-btn-cyan" : "nb-btn-white"}`}
               onClick={() => setActiveReport("innovation")}
             >
-              Innovation &amp; UI Report
+              Innovation &amp; UI PDF
             </button>
-            <button className="nb-btn" onClick={downloadReport}>
+            <a
+              href={reportPdfUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="nb-btn nb-btn-white"
+              style={{ textDecoration: "none" }}
+            >
+              <span>Open Full PDF</span>
+            </a>
+            <a
+              href={reportPdfUrl}
+              download={reportPdfName}
+              className="nb-btn"
+              style={{ textDecoration: "none" }}
+            >
               <Download size={15} strokeWidth={2.8} />
-              <span>Download .MD</span>
-            </button>
+              <span>Download PDF</span>
+            </a>
           </div>
         </div>
 
-        <pre
-          className="mono"
+        <div
           style={{
-            margin: 0,
-            padding: "1.15rem",
-            background: "var(--nb-paper)",
-            border: "2.5px solid var(--nb-border-color)",
-            whiteSpace: "pre-wrap",
-            wordBreak: "break-word",
-            fontSize: "0.8rem",
-            lineHeight: 1.55,
-            maxHeight: 460,
-            overflowY: "auto",
+            border: "3px solid var(--nb-border-color)",
+            boxShadow: "5px 5px 0px var(--nb-shadow-color)",
+            background: "#18181B",
+            width: "100%",
+            height: 620,
+            overflow: "hidden",
           }}
         >
-          {activeReportText || "Loading report..."}
-        </pre>
+          <iframe
+            key={reportPdfUrl}
+            src={`${reportPdfUrl}#view=FitH`}
+            title={reportPdfName}
+            style={{ width: "100%", height: "100%", border: "none" }}
+          />
+        </div>
       </div>
     </div>
   );
