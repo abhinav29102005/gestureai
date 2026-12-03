@@ -149,6 +149,7 @@ def precompute():
     logger.info("Loading Machine Learning assets...")
     le = joblib.load('data/processed/label_encoder.pkl')
     scaler = joblib.load('data/processed/scaler.pkl')
+    feat_scaler = joblib.load('data/processed/feat_scaler.pkl')
 
     model_path = "models/best_model.joblib"
     if not os.path.exists(model_path):
@@ -188,6 +189,7 @@ def precompute():
 
         windows = np.array(windows)
         feat_windows = extract_window_features(windows)
+        feat_windows = feat_scaler.transform(feat_windows)
         probs = model.predict_proba(feat_windows, is_extracted=True)
         preds = np.argmax(probs, axis=1)
 

@@ -3,74 +3,94 @@
   "totalFrames": 34326,
   "activityBreakdown": [
     {
-      "name": "Playing Catch",
-      "count": 14157,
-      "avgConf": 0.562122036971906
-    },
-    {
-      "name": "Dribbling",
-      "count": 5245,
-      "avgConf": 0.3649106689801131
-    },
-    {
-      "name": "Walking",
-      "count": 3812,
-      "avgConf": 0.3469878605271875
-    },
-    {
       "name": "Sitting",
-      "count": 3140,
-      "avgConf": 0.33011943209188643
-    },
-    {
-      "name": "Kicking",
-      "count": 1926,
-      "avgConf": 0.4031374180382057
-    },
-    {
-      "name": "Jogging",
-      "count": 1826,
-      "avgConf": 0.7293074042560238
-    },
-    {
-      "name": "Eating Chips",
-      "count": 1571,
-      "avgConf": 0.2496423635618797
-    },
-    {
-      "name": "Brushing Teeth",
-      "count": 807,
-      "avgConf": 0.370846736676341
-    },
-    {
-      "name": "Eating Sandwich",
-      "count": 734,
-      "avgConf": 0.2657229886109065
-    },
-    {
-      "name": "Stairs",
-      "count": 387,
-      "avgConf": 0.4492416227341636
-    },
-    {
-      "name": "Writing",
-      "count": 355,
-      "avgConf": 0.271387679745786
-    },
-    {
-      "name": "Folding Clothes",
-      "count": 338,
-      "avgConf": 0.24432024598308058
+      "count": 2225,
+      "avgConf": 0.8320417104671246
     },
     {
       "name": "Standing",
-      "count": 19,
-      "avgConf": 0.1918240636107661
+      "count": 2079,
+      "avgConf": 0.866553488762332
+    },
+    {
+      "name": "Drinking",
+      "count": 2017,
+      "avgConf": 0.8084752231524863
+    },
+    {
+      "name": "Folding Clothes",
+      "count": 1995,
+      "avgConf": 0.9005774044180901
+    },
+    {
+      "name": "Kicking",
+      "count": 1982,
+      "avgConf": 0.873682598224845
+    },
+    {
+      "name": "Eating Chips",
+      "count": 1958,
+      "avgConf": 0.7741989112819804
+    },
+    {
+      "name": "Playing Catch",
+      "count": 1937,
+      "avgConf": 0.9130640890488204
+    },
+    {
+      "name": "Eating Pasta",
+      "count": 1919,
+      "avgConf": 0.8032206362692758
+    },
+    {
+      "name": "Dribbling",
+      "count": 1897,
+      "avgConf": 0.9259742485215067
     },
     {
       "name": "Clapping",
-      "count": 9,
-      "avgConf": 0.28002846046327096
+      "count": 1849,
+      "avgConf": 0.9391442032464182
+    },
+    {
+      "name": "Writing",
+      "count": 1847,
+      "avgConf": 0.9104247463662467
+    },
+    {
+      "name": "Eating Sandwich",
+      "count": 1837,
+      "avgConf": 0.7309591811257713
+    },
+    {
+      "name": "Walking",
+      "count": 1830,
+      "avgConf": 0.913910093057393
+    },
+    {
+      "name": "Jogging",
+      "count": 1830,
+      "avgConf": 0.9712917223205456
+    },
+    {
+      "name": "Brushing Teeth",
+      "count": 1822,
+      "avgConf": 0.9232880165866115
+    },
+    {
+      "name": "Stairs",
+      "count": 1821,
+      "avgConf": 0.8625525187626139
+    },
+    {
+      "name": "Typing",
+      "count": 1781,
+      "avgConf": 0.927589380836136
+    },
+    {
+      "name": "Eating Soup",
+      "count": 1700,
+      "avgConf": 0.8458573232841307
     }
   ],
   "avgSensorImp": [
@@ -87,308 +107,308 @@
     {
       "id": "1600",
       "totalFrames": 653,
-      "topActivity": "Playing Catch",
-      "avgConf": 0.4610953102998263
+      "topActivity": "Eating Chips",
+      "avgConf": 0.943322566251156
     },
     {
       "id": "1601",
       "totalFrames": 647,
-      "topActivity": "Playing Catch",
-      "avgConf": 0.43069101919389363
+      "topActivity": "Standing",
+      "avgConf": 0.9188126772407168
     },
     {
       "id": "1602",
       "totalFrames": 648,
-      "topActivity": "Playing Catch",
-      "avgConf": 0.4579476506052036
+      "topActivity": "Sitting",
+      "avgConf": 0.897797273692881
     },
     {
       "id": "1603",
       "totalFrames": 647,
-      "topActivity": "Playing Catch",
-      "avgConf": 0.4963530032823824
+      "topActivity": "Eating Pasta",
+      "avgConf": 0.912119365704896
     },
     {
       "id": "1604",
       "totalFrames": 647,
-      "topActivity": "Playing Catch",
-      "avgConf": 0.4772262143176532
+      "topActivity": "Eating Chips",
+      "avgConf": 0.8924546773818481
     },
     {
       "id": "1605",
       "totalFrames": 660,
-      "topActivity": "Playing Catch",
-      "avgConf": 0.4172319334455451
+      "topActivity": "Eating Chips",
+      "avgConf": 0.8880271095066763
     },
     {
       "id": "1606",
       "totalFrames": 647,
       "topActivity": "Playing Catch",
-      "avgConf": 0.501588836934086
+      "avgConf": 0.9022846263797748
     },
     {
       "id": "1607",
       "totalFrames": 657,
-      "topActivity": "Playing Catch",
-      "avgConf": 0.5168400283683672
+      "topActivity": "Standing",
+      "avgConf": 0.6783439404971152
     },
     {
       "id": "1608",
       "totalFrames": 680,
-      "topActivity": "Playing Catch",
-      "avgConf": 0.46694559399599583
+      "topActivity": "Eating Pasta",
+      "avgConf": 0.8802466841945
     },
     {
       "id": "1609",
       "totalFrames": 695,
-      "topActivity": "Playing Catch",
-      "avgConf": 0.5148334458855091
+      "topActivity": "Drinking",
+      "avgConf": 0.8873571193060296
     },
     {
       "id": "1610",
       "totalFrames": 647,
-      "topActivity": "Playing Catch",
-      "avgConf": 0.44673424895960046
+      "topActivity": "Drinking",
+      "avgConf": 0.8659557078187312
     },
     {
       "id": "1611",
       "totalFrames": 647,
-      "topActivity": "Playing Catch",
-      "avgConf": 0.44970421577684166
+      "topActivity": "Drinking",
+      "avgConf": 0.9165730261031848
     },
     {
       "id": "1612",
       "totalFrames": 651,
-      "topActivity": "Playing Catch",
-      "avgConf": 0.4161080159247309
+      "topActivity": "Eating Sandwich",
+      "avgConf": 0.8886183193706441
     },
     {
       "id": "1613",
       "totalFrames": 647,
-      "topActivity": "Playing Catch",
-      "avgConf": 0.44357482363559425
+      "topActivity": "Eating Sandwich",
+      "avgConf": 0.9346252079114898
     },
     {
       "id": "1614",
       "totalFrames": 647,
-      "topActivity": "Playing Catch",
-      "avgConf": 0.4575104784218745
+      "topActivity": "Eating Pasta",
+      "avgConf": 0.8166793437224212
     },
     {
       "id": "1615",
       "totalFrames": 647,
-      "topActivity": "Playing Catch",
-      "avgConf": 0.451024879558019
+      "topActivity": "Eating Sandwich",
+      "avgConf": 0.9061905626729406
     },
     {
       "id": "1616",
       "totalFrames": 611,
-      "topActivity": "Playing Catch",
-      "avgConf": 0.4226361558725946
+      "topActivity": "Eating Sandwich",
+      "avgConf": 0.906942426100285
     },
     {
       "id": "1617",
       "totalFrames": 668,
-      "topActivity": "Playing Catch",
-      "avgConf": 0.4432582439877326
+      "topActivity": "Dribbling",
+      "avgConf": 0.8874915580110575
     },
     {
       "id": "1618",
       "totalFrames": 611,
-      "topActivity": "Playing Catch",
-      "avgConf": 0.3768189802072633
+      "topActivity": "Drinking",
+      "avgConf": 0.809282475851889
     },
     {
       "id": "1619",
       "totalFrames": 647,
-      "topActivity": "Playing Catch",
-      "avgConf": 0.4206709042916317
+      "topActivity": "Standing",
+      "avgConf": 0.9272009175420659
     },
     {
       "id": "1620",
       "totalFrames": 670,
-      "topActivity": "Playing Catch",
-      "avgConf": 0.4938258356484569
+      "topActivity": "Folding Clothes",
+      "avgConf": 0.7122270942834846
     },
     {
       "id": "1621",
       "totalFrames": 712,
-      "topActivity": "Playing Catch",
-      "avgConf": 0.4866857933729185
+      "topActivity": "Sitting",
+      "avgConf": 0.8613399978281429
     },
     {
       "id": "1622",
       "totalFrames": 647,
-      "topActivity": "Playing Catch",
-      "avgConf": 0.48484085881851574
+      "topActivity": "Drinking",
+      "avgConf": 0.7134222781802239
     },
     {
       "id": "1623",
       "totalFrames": 647,
-      "topActivity": "Playing Catch",
-      "avgConf": 0.46541036550156006
+      "topActivity": "Standing",
+      "avgConf": 0.9432167970255075
     },
     {
       "id": "1624",
       "totalFrames": 711,
-      "topActivity": "Playing Catch",
-      "avgConf": 0.4133124182733225
+      "topActivity": "Folding Clothes",
+      "avgConf": 0.8435489726971748
     },
     {
       "id": "1625",
       "totalFrames": 665,
       "topActivity": "Playing Catch",
-      "avgConf": 0.5031433303133077
+      "avgConf": 0.921448033165759
     },
     {
       "id": "1626",
       "totalFrames": 671,
-      "topActivity": "Playing Catch",
-      "avgConf": 0.4606581783209586
+      "topActivity": "Drinking",
+      "avgConf": 0.912487019900253
     },
     {
       "id": "1627",
       "totalFrames": 647,
-      "topActivity": "Playing Catch",
-      "avgConf": 0.4652954107021731
+      "topActivity": "Standing",
+      "avgConf": 0.9035116473079333
     },
     {
       "id": "1628",
       "totalFrames": 702,
       "topActivity": "Sitting",
-      "avgConf": 0.4485712349762082
+      "avgConf": 0.7127926062012832
     },
     {
       "id": "1629",
       "totalFrames": 1296,
-      "topActivity": "Playing Catch",
-      "avgConf": 0.4587040175576792
+      "topActivity": "Eating Sandwich",
+      "avgConf": 0.9106113840122279
     },
     {
       "id": "1630",
       "totalFrames": 647,
-      "topActivity": "Playing Catch",
-      "avgConf": 0.46927264035161553
+      "topActivity": "Eating Chips",
+      "avgConf": 0.9160987693190707
     },
     {
       "id": "1631",
       "totalFrames": 647,
-      "topActivity": "Playing Catch",
-      "avgConf": 0.4821572124669305
+      "topActivity": "Kicking",
+      "avgConf": 0.9123107025457247
     },
     {
       "id": "1632",
       "totalFrames": 647,
-      "topActivity": "Playing Catch",
-      "avgConf": 0.452191376751846
+      "topActivity": "Eating Chips",
+      "avgConf": 0.9407248871982586
     },
     {
       "id": "1633",
       "totalFrames": 647,
-      "topActivity": "Playing Catch",
-      "avgConf": 0.44004062456767135
+      "topActivity": "Eating Chips",
+      "avgConf": 0.8611924924283042
     },
     {
       "id": "1634",
       "totalFrames": 647,
-      "topActivity": "Playing Catch",
-      "avgConf": 0.44569077956129544
+      "topActivity": "Eating Pasta",
+      "avgConf": 0.8895440114303887
     },
     {
       "id": "1635",
       "totalFrames": 647,
-      "topActivity": "Playing Catch",
-      "avgConf": 0.46700253950713544
+      "topActivity": "Eating Chips",
+      "avgConf": 0.8894132832122695
     },
     {
       "id": "1636",
       "totalFrames": 647,
-      "topActivity": "Playing Catch",
-      "avgConf": 0.4399996613511005
+      "topActivity": "Sitting",
+      "avgConf": 0.9196090580266087
     },
     {
       "id": "1637",
       "totalFrames": 713,
-      "topActivity": "Walking",
-      "avgConf": 0.46489216274297634
+      "topActivity": "Playing Catch",
+      "avgConf": 0.9165497727267065
     },
     {
       "id": "1638",
       "totalFrames": 713,
-      "topActivity": "Playing Catch",
-      "avgConf": 0.35105851715146735
+      "topActivity": "Sitting",
+      "avgConf": 0.5696019460259578
     },
     {
       "id": "1639",
       "totalFrames": 757,
-      "topActivity": "Brushing Teeth",
-      "avgConf": 0.44319843607147463
+      "topActivity": "Drinking",
+      "avgConf": 0.9272390568261247
     },
     {
       "id": "1640",
       "totalFrames": 713,
       "topActivity": "Eating Sandwich",
-      "avgConf": 0.3692329400737662
+      "avgConf": 0.9313753160810104
     },
     {
       "id": "1641",
       "totalFrames": 646,
-      "topActivity": "Playing Catch",
-      "avgConf": 0.47156494714174757
+      "topActivity": "Eating Sandwich",
+      "avgConf": 0.8354058024048168
     },
     {
       "id": "1642",
       "totalFrames": 600,
-      "topActivity": "Playing Catch",
-      "avgConf": 0.4165657572957639
+      "topActivity": "Eating Chips",
+      "avgConf": 0.7659971212701348
     },
     {
       "id": "1643",
       "totalFrames": 646,
-      "topActivity": "Playing Catch",
-      "avgConf": 0.42496456453383813
+      "topActivity": "Eating Chips",
+      "avgConf": 0.9350713350764407
     },
     {
       "id": "1644",
       "totalFrames": 702,
-      "topActivity": "Playing Catch",
-      "avgConf": 0.46782155165311873
+      "topActivity": "Drinking",
+      "avgConf": 0.8638892792607418
     },
     {
       "id": "1645",
       "totalFrames": 675,
-      "topActivity": "Playing Catch",
-      "avgConf": 0.47315780668437
+      "topActivity": "Stairs",
+      "avgConf": 0.8818832079259618
     },
     {
       "id": "1646",
       "totalFrames": 646,
-      "topActivity": "Playing Catch",
-      "avgConf": 0.5125715401301366
+      "topActivity": "Eating Sandwich",
+      "avgConf": 0.8961879560614143
     },
     {
       "id": "1647",
       "totalFrames": 653,
-      "topActivity": "Playing Catch",
-      "avgConf": 0.4834048096117656
+      "topActivity": "Eating Chips",
+      "avgConf": 0.8683618339512622
     },
     {
       "id": "1648",
       "totalFrames": 647,
-      "topActivity": "Playing Catch",
-      "avgConf": 0.4121340727410759
+      "topActivity": "Eating Chips",
+      "avgConf": 0.924713496299268
     },
     {
       "id": "1649",
       "totalFrames": 650,
       "topActivity": "Playing Catch",
-      "avgConf": 0.45684242758513355
+      "avgConf": 0.9258436590063831
     },
     {
       "id": "1650",
       "totalFrames": 664,
-      "topActivity": "Playing Catch",
-      "avgConf": 0.4595585121866711
+      "topActivity": "Eating Chips",
+      "avgConf": 0.8148019891936453
     }
   ]
 }
