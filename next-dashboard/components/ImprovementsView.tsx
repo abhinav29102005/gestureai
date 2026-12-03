@@ -1,5 +1,4 @@
 "use client";
-import { useState } from "react";
 import katex from "katex";
 import { Download, FileText, Presentation, Sigma } from "lucide-react";
 
@@ -199,16 +198,6 @@ function LatexBox({ tex }: { tex: string }) {
 }
 
 export default function ImprovementsView() {
-  const [activeReport, setActiveReport] = useState<"verdict" | "innovation">("verdict");
-  const reportPdfUrl =
-    activeReport === "verdict"
-      ? "/GestureAI_Industrial_Verdict_Report.pdf"
-      : "/GestureAI_Innovation_UI_Report.pdf";
-  const reportPdfName =
-    activeReport === "verdict"
-      ? "GestureAI_Industrial_Verdict_Report.pdf"
-      : "GestureAI_Innovation_UI_Report.pdf";
-
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
       {/* Pipeline Summary */}
@@ -376,43 +365,31 @@ export default function ImprovementsView() {
         </div>
       </div>
 
-      {/* INDUSTRIAL & INNOVATION REPORTS (PDF) */}
+      {/* COURSE PROJECT REPORT (24-PAGE PDF) */}
       <div className="card">
         <div className="card-title" style={{ flexWrap: "wrap" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "0.55rem" }}>
             <FileText size={18} strokeWidth={2.6} />
-            <span>Technical &amp; Evaluation Reports (PDF)</span>
+            <span>Machine Learning Project Report (24 Pages PDF)</span>
           </div>
           <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
-            <button
-              className={`nb-btn ${activeReport === "verdict" ? "nb-btn-lime" : "nb-btn-white"}`}
-              onClick={() => setActiveReport("verdict")}
-            >
-              Industrial Verdict PDF
-            </button>
-            <button
-              className={`nb-btn ${activeReport === "innovation" ? "nb-btn-cyan" : "nb-btn-white"}`}
-              onClick={() => setActiveReport("innovation")}
-            >
-              Innovation &amp; UI PDF
-            </button>
             <a
-              href={reportPdfUrl}
+              href="/GestureAICourseReport.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="nb-btn nb-btn-white"
+              className="nb-btn nb-btn-cyan"
               style={{ textDecoration: "none" }}
             >
               <span>Open Full PDF</span>
             </a>
             <a
-              href={reportPdfUrl}
-              download={reportPdfName}
-              className="nb-btn"
+              href="/GestureAICourseReport.pdf"
+              download="GestureAICourseReport.pdf"
+              className="nb-btn nb-btn-lime"
               style={{ textDecoration: "none" }}
             >
               <Download size={15} strokeWidth={2.8} />
-              <span>Download PDF</span>
+              <span>Download Report PDF</span>
             </a>
           </div>
         </div>
@@ -423,14 +400,13 @@ export default function ImprovementsView() {
             boxShadow: "5px 5px 0px var(--nb-shadow-color)",
             background: "#18181B",
             width: "100%",
-            height: 620,
+            height: 700,
             overflow: "hidden",
           }}
         >
           <iframe
-            key={reportPdfUrl}
-            src={`${reportPdfUrl}#view=FitH`}
-            title={reportPdfName}
+            src="/GestureAICourseReport.pdf#view=FitH"
+            title="GestureAI Machine Learning Project Report PDF"
             style={{ width: "100%", height: "100%", border: "none" }}
           />
         </div>
