@@ -1,0 +1,92 @@
+{
+  "logistic_regression": {
+    "Accuracy": 0.69,
+    "Sensitivity": 0.6947,
+    "Specificity": 0.9817,
+    "Precision": 0.6996,
+    "Recall": 0.6947,
+    "F1_Weighted": 0.6848,
+    "F1_Macro": 0.6902,
+    "Train_Time_Sec": 22.66
+  },
+  "naive_bayes": {
+    "Accuracy": 0.5227,
+    "Sensitivity": 0.529,
+    "Specificity": 0.9719,
+    "Precision": 0.5352,
+    "Recall": 0.529,
+    "F1_Weighted": 0.5037,
+    "F1_Macro": 0.5075,
+    "Train_Time_Sec": 0.06
+  },
+  "knn": {
+    "Accuracy": 0.6393,
+    "Sensitivity": 0.6441,
+    "Specificity": 0.9788,
+    "Precision": 0.6538,
+    "Recall": 0.6441,
+    "F1_Weighted": 0.6376,
+    "F1_Macro": 0.6417,
+    "Train_Time_Sec": 0.0
+  },
+  "svm": {
+    "Accuracy": 0.6998,
+    "Sensitivity": 0.7057,
+    "Specificity": 0.9823,
+    "Precision": 0.6996,
+    "Recall": 0.7057,
+    "F1_Weighted": 0.6886,
+    "F1_Macro": 0.695,
+    "Train_Time_Sec": 11.91
+  },
+  "decision_tree": {
+    "Accuracy": 0.5621,
+    "Sensitivity": 0.5653,
+    "Specificity": 0.9742,
+    "Precision": 0.5743,
+    "Recall": 0.5653,
+    "F1_Weighted": 0.5646,
+    "F1_Macro": 0.5668,
+    "Train_Time_Sec": 4.97
+  },
+  "random_forest": {
+    "Accuracy": 0.6828,
+    "Sensitivity": 0.6859,
+    "Specificity": 0.9813,
+    "Precision": 0.6982,
+    "Recall": 0.6859,
+    "F1_Weighted": 0.6802,
+    "F1_Macro": 0.6834,
+    "Train_Time_Sec": 6.91
+  },
+  "adaboost": {
+    "Accuracy": 0.286,
+    "Sensitivity": 0.2829,
+    "Specificity": 0.9579,
+    "Precision": 0.2596,
+    "Recall": 0.2829,
+    "F1_Weighted": 0.2233,
+    "F1_Macro": 0.2233,
+    "Train_Time_Sec": 22.75
+  },
+  "gradient_boosting": {
+    "Accuracy": 0.7281,
+    "Sensitivity": 0.7308,
+    "Specificity": 0.984,
+    "Precision": 0.746,
+    "Recall": 0.7308,
+    "F1_Weighted": 0.7291,
+    "F1_Macro": 0.7324,
+    "Train_Time_Sec": 20.6
+  },
+  "mlp": {
+    "Accuracy": 0.6741,
+    "Sensitivity": 0.6796,
+    "Specificity": 0.9808,
+    "Precision": 0.6786,
+    "Recall": 0.6796,
+    "F1_Weighted": 0.6696,
+    "F1_Macro": 0.6745,
+    "Train_Time_Sec": 57.09
+  }
+}

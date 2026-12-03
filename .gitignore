@@ -153,9 +153,10 @@ cython_debug/
 
 # --- Project Specific Large Files/Folders ---
 
-# Data and Models
-data/
-models/
+# Data and Models (root large raw/processed/model binaries)
+/data/raw/
+/data/processed/
+/models/
 
 # Large Binary/Data Formats (Recursive)
 **/*.zip
@@ -166,6 +167,12 @@ models/
 **/*.onnx
 **/*.pdf
 **/*.pptx
+
+# Allow frontend static JSONs, outputs, PDFs & PPTX in next-dashboard/public and data/outputs
+!next-dashboard/public/
+!next-dashboard/public/**
+!data/outputs/*.json
+!data/outputs/*.png
 
 # Next.js dashboard build & dependencies
 next-dashboard/.next/

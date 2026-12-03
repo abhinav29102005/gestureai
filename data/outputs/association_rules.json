@@ -1,0 +1,138 @@
+[
+  {
+    "Antecedent": "Clapping",
+    "Consequent": "Folding Clothes",
+    "Transition_Count": 51,
+    "Support": 0.0596,
+    "Confidence": 1.0,
+    "Lift": 16.78
+  },
+  {
+    "Antecedent": "Dribbling",
+    "Consequent": "Writing",
+    "Transition_Count": 51,
+    "Support": 0.0596,
+    "Confidence": 1.0,
+    "Lift": 16.78
+  },
+  {
+    "Antecedent": "Writing",
+    "Consequent": "Clapping",
+    "Transition_Count": 51,
+    "Support": 0.0596,
+    "Confidence": 1.0,
+    "Lift": 16.78
+  },
+  {
+    "Antecedent": "Eating Pasta",
+    "Consequent": "Drinking",
+    "Transition_Count": 50,
+    "Support": 0.0584,
+    "Confidence": 1.0,
+    "Lift": 16.78
+  },
+  {
+    "Antecedent": "Eating Sandwich",
+    "Consequent": "Kicking",
+    "Transition_Count": 50,
+    "Support": 0.0584,
+    "Confidence": 1.0,
+    "Lift": 16.78
+  },
+  {
+    "Antecedent": "Eating Soup",
+    "Consequent": "Eating Chips",
+    "Transition_Count": 50,
+    "Support": 0.0584,
+    "Confidence": 1.0,
+    "Lift": 16.78
+  },
+  {
+    "Antecedent": "Typing",
+    "Consequent": "Brushing Teeth",
+    "Transition_Count": 50,
+    "Support": 0.0584,
+    "Confidence": 1.0,
+    "Lift": 16.78
+  },
+  {
+    "Antecedent": "Playing Catch",
+    "Consequent": "Dribbling",
+    "Transition_Count": 49,
+    "Support": 0.0572,
+    "Confidence": 1.0,
+    "Lift": 16.78
+  },
+  {
+    "Antecedent": "Stairs",
+    "Consequent": "Sitting",
+    "Transition_Count": 48,
+    "Support": 0.0561,
+    "Confidence": 1.0,
+    "Lift": 16.78
+  },
+  {
+    "Antecedent": "Brushing Teeth",
+    "Consequent": "Eating Soup",
+    "Transition_Count": 50,
+    "Support": 0.0584,
+    "Confidence": 0.9804,
+    "Lift": 16.78
+  },
+  {
+    "Antecedent": "Drinking",
+    "Consequent": "Eating Sandwich",
+    "Transition_Count": 50,
+    "Support": 0.0584,
+    "Confidence": 0.9804,
+    "Lift": 16.78
+  },
+  {
+    "Antecedent": "Eating Chips",
+    "Consequent": "Eating Pasta",
+    "Transition_Count": 50,
+    "Support": 0.0584,
+    "Confidence": 0.9804,
+    "Lift": 16.78
+  },
+  {
+    "Antecedent": "Sitting",
+    "Consequent": "Standing",
+    "Transition_Count": 50,
+    "Support": 0.0584,
+    "Confidence": 0.9804,
+    "Lift": 16.78
+  },
+  {
+    "Antecedent": "Walking",
+    "Consequent": "Jogging",
+    "Transition_Count": 50,
+    "Support": 0.0584,
+    "Confidence": 0.9804,
+    "Lift": 16.78
+  },
+  {
+    "Antecedent": "Standing",
+    "Consequent": "Typing",
+    "Transition_Count": 49,
+    "Support": 0.0572,
+    "Confidence": 0.98,
+    "Lift": 16.78
+  },
+  {
+    "Antecedent": "Kicking",
+    "Consequent": "Playing Catch",
+    "Transition_Count": 49,
+    "Support": 0.0572,
+    "Confidence": 0.9608,
+    "Lift": 16.78
+  },
+  {
+    "Antecedent": "Jogging",
+    "Consequent": "Stairs",
+    "Transition_Count": 47,
+    "Support": 0.0549,
+    "Confidence": 0.94,
+    "Lift": 16.76
+  }
+]

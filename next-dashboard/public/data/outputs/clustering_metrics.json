@@ -1,0 +1,10 @@
+{
+  "Agglomerative_Silhouette": 0.1904,
+  "KMeans_Silhouette": 0.2092,
+  "DBSCAN_Clusters_Found": 6,
+  "DBSCAN_Noise_Points": 1277,
+  "PCA_Explained_Variance_Ratio": [
+    0.5688,
+    0.0829
+  ]
+}

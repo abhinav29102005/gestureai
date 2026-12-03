@@ -1,0 +1,32 @@
+{
+  "Simple Linear Regression": {
+    "RMSE": 0.4046,
+    "MAE": 0.3118,
+    "R2": -0.0327,
+    "Correlation": 0.097
+  },
+  "Multiple Linear Regression": {
+    "RMSE": 0.3824,
+    "MAE": 0.2803,
+    "R2": 0.0775,
+    "Correlation": 0.2951
+  },
+  "Polynomial Regression (Deg 2)": {
+    "RMSE": 0.3807,
+    "MAE": 0.2705,
+    "R2": 0.0856,
+    "Correlation": 0.3428
+  },
+  "Ridge Regularization (L2)": {
+    "RMSE": 0.3807,
+    "MAE": 0.2705,
+    "R2": 0.0857,
+    "Correlation": 0.3428
+  },
+  "Lasso Regularization (L1)": {
+    "RMSE": 0.3736,
+    "MAE": 0.2738,
+    "R2": 0.1194,
+    "Correlation": 0.3505
+  }
+}
