@@ -155,7 +155,7 @@ cython_debug/
 
 # Data and Models (root large raw/processed/model binaries)
 /data/raw/
-/data/processed/
+/data/processed/*
 /models/
 
 # Large Binary/Data Formats (Recursive)
@@ -173,6 +173,10 @@ cython_debug/
 !next-dashboard/public/**
 !data/outputs/*.json
 !data/outputs/*.png
+!data/processed/ml_features_cache.joblib
+!data/processed/feat_scaler.pkl
+!data/processed/label_encoder.pkl
+!data/processed/scaler.pkl
 
 # Next.js dashboard build & dependencies
 next-dashboard/.next/
